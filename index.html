@@ -54,7 +54,7 @@ async function loadDate(date){
       <article class="item">
         <div class="meta">
           <span class="badge">${esc(it.category)}</span>
-          <span class="badge sev-${esc(it.severity)}">${esc(it.severity)}</span>
+          <span class="badge sev-${esc(it.severity)}">${esc(it.tag || it.severity)}</span>
           <span class="badge">${esc(it.publishedAt)}</span>
         </div>
         <h2>${esc(it.titleOriginal)}</h2>
@@ -63,6 +63,7 @@ async function loadDate(date){
         <p>${esc(it.summaryOriginal)}</p>
         <div class="label">한글 번역</div>
         <p>${esc(it.summaryKo)}</p>
+        ${it.actionKo ? `<div class="label">조치</div><p>${esc(it.actionKo)}</p>` : ''}
         <div class="source">출처: <a href="${esc(it.sourceUrl)}" target="_blank" rel="noopener">${esc(it.sourceName)}</a></div>
       </article>`).join('');
   } catch(e){

@@ -31,13 +31,29 @@ docs/update-guide.md  갱신 절차
 | `id` | `YYYY-MM-DD-슬러그` 형식의 고유 ID (중복 방지 기준) |
 | `category` | 취약점 / 랜섬웨어 / AI 보안 / 정책 / 공급망 등 |
 | `severity` | critical / high / medium / low |
+| `tag` | 보고용 심각도/상태 태그 (예: 크리티컬·실제 악용, 하이·인증 우회) |
 | `titleOriginal` | 원문 제목 |
 | `titleKo` | 제목 한글 번역 |
 | `summaryOriginal` | 원문 핵심 요약 |
 | `summaryKo` | 요약 한글 번역 |
+| `actionKo` | 조치 사항 (한글) |
 | `sourceName` | 출처 이름 |
 | `sourceUrl` | 출처 링크 |
 | `publishedAt` | 출처 발행일 (YYYY-MM-DD) |
 | `updatedAt` | 기록·갱신 시각 (ISO 8601, KST) |
 
 갱신 절차는 [docs/update-guide.md](docs/update-guide.md)를 따릅니다.
+
+## 채팅 보고 형식
+
+갱신 후 채팅 보고는 국내 브리핑(치킨이)과 같은 형식을 따릅니다. 항목마다 심각도/상태 태그, 제목, 핵심 요약과 조치, 출처 링크를 적고, 원문 제목·요약 뒤에 한글 번역을 붙입니다.
+
+```
+[📢 융합해킹팀 공유용 추가 보안 동향 | 12/21 19:00]
+
+1. [크리티컬·실제 악용] 제목 (CVE, CVSS)
+- 핵심 내용 2~3줄, 조치 사항 포함
+- 원문: Original title / summary
+- 번역: 한글 번역
+- 출처: URL
+```

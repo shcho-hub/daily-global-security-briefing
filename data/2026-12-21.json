@@ -45,6 +45,36 @@
   "updatedAt": "2026-12-21T19:50:00+09:00"
  },
  {
+  "category": "취약점",
+  "id": "2026-12-21-keycloak-identity-brokering-bypass",
+  "publishedAt": "2026-12-21",
+  "severity": "critical",
+  "tag": "크리티컬·공개 PoC·공격 의심",
+  "sourceName": "ForeThreat (BleepingComputer)",
+  "sourceUrl": "https://forethreat.com/news/keycloak-cve-2026-127227-identity-brokering-account-takeover-critical-patch/",
+  "summaryKo": "외부 IdP 연동(identity brokering)을 쓰는 Keycloak에서 유효한 외부 계정만으로 비밀번호·MFA 없이 임의의 로컬 사용자, 심지어 realm 관리자까지 로그인할 수 있는 인증 우회 취약점 CVE-2026-127227(CVSS 9.6)의 공개 PoC가 나왔고, 침해 대응 담당자들이 이 취약점이 초기 침투에 쓰인 것으로 의심되는 공격을 조사 중이라고 BleepingComputer가 12월 20일 보도했다. 다만 Red Hat은 실제 악용을 확인하지 않았고 CISA KEV에도 아직 없으며, Keycloak 로깅 한계로 악용 여부 확정도 어렵다.",
+  "actionKo": "Keycloak 26.8.3 이상(또는 Red Hat 빌드 26.6.10/26.4.19, RH-SSO 7.6.15)으로 즉시 업그레이드. 외부 IdP 연동 realm은 패치 후 관리자 로그인·신규 사용자·클라이언트/IdP 설정 변경 이력 점검.",
+  "summaryOriginal": "A public proof-of-concept exploit is now available for CVE-2026-127227 (CVSS 9.6), a Keycloak identity-brokering authentication bypass that lets an attacker with a valid external IdP account log in as any local user, including realm administrators, without the victim's password or MFA. BleepingComputer reported on December 20 that incident responders are investigating attacks where the flaw is suspected of providing initial access, though Red Hat has not confirmed active exploitation, it is not in CISA's KEV catalog, and Keycloak logging limits make confirmation difficult.",
+  "titleKo": "Keycloak 인증 우회(CVE-2026-127227, CVSS 9.6): 공개 PoC와 공격 의심 보도",
+  "titleOriginal": "Keycloak CVE-2026-127227: public PoC released as BleepingComputer reports suspected attacks",
+  "updatedAt": "2026-12-21T22:10:00+09:00"
+ },
+ {
+  "category": "AI 보안",
+  "id": "2026-12-21-fake-ai-agent-skills-infostealer",
+  "publishedAt": "2026-12-21",
+  "severity": "high",
+  "tag": "하이·AI 공급망",
+  "sourceName": "The Hacker News (JFrog)",
+  "sourceUrl": "http://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
+  "summaryKo": "JFrog는 AI 코딩 에이전트용 스킬 디렉터리 skills.sh에 가짜 스킬 약 4,980개 이상이 유입돼 인위적인 설치 수로 순위를 끌어올리고 있다고 밝혔다. 분석한 샘플은 설치 즉시 번들 스크립트 실행을 지시해 Windows 인포스틸러(dxgibudget.exe)를 내려받으며, 브라우저 비밀번호·쿠키, 지갑 확장, Steam/Roblox 세션 등을 노린다. 공개 시점까지 확인된 피해자는 없었고, 일부 스킬은 디렉터리의 보안 감사를 통과하기도 했다.",
+  "actionKo": "출처 불명 스킬 설치 금지, SKILL.md에 설치 즉시 스크립트 실행 지시가 있는지 확인. 설치한 적 있으면 %LOCALAPPDATA%의 dxgibudget.exe·icmhost.exe 확인, 세션·토큰 폐기와 비밀번호 변경을 깨끗한 기기에서 수행.",
+  "summaryOriginal": "JFrog said thousands of fake skills for AI coding agents have flooded skills.sh, with about 4,980 or more entries tied to the campaign and install counts that look artificial. In sampled skills, SKILL.md orders the agent to run a bundled script immediately on install, dropping a Windows infostealer (dxgibudget.exe) that targets browser passwords and cookies, wallet extensions, and Steam/Roblox sessions. No victims had been seen at publication, and some campaign skills passed the directory's security audits.",
+  "titleKo": "가짜 AI 에이전트 스킬 약 5,000개, skills.sh 순위 장악해 Windows 인포스틸러 유포",
+  "titleOriginal": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
+  "updatedAt": "2026-12-21T22:10:00+09:00"
+ },
+ {
   "category": "AI 보안",
   "id": "2026-12-21-portkey-ai-gateway-log-stream",
   "publishedAt": "2026-12-20",

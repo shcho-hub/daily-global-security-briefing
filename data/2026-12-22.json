@@ -1,18 +1,33 @@
 [
  {
-  "actionKo": "Ivanti ITSM Cloud에 공유한 모든 연동 시크릿(앱 시크릿·API 키·서비스 계정)을 즉시 교체하고 구 값 무효화 확인. 12월 17일 이후 Entra/M365 앱 로그인·Graph 활동(Mail.ReadWrite, Mail.Send, User.Read.All, Directory.Read.All 등) 점검, 연동 앱 권한 최소화.",
+  "actionKo": "Ivanti ITSM Cloud에 공유한 모든 연동 시크릿(앱 시크릿·API 키·서비스 계정)을 즉시 교체하고 구 값 무효화 확인. 12월 17일 이후 Entra/M365 앱 로그인·Graph 활동(Mail.ReadWrite, Mail.Send, User.Read.All, Directory.Read.All 등) 점검, 연동 앱 권한 최소화. 서비스 주체 로그인 중 Ivanti 앱이 평소 쓰지 않는 네트워크 대역에서 온 것, 앱에 무단으로 추가된 자격증명이 있는지 추가로 점검.",
   "category": "공급망",
   "id": "2026-12-22-ivanti-itsm-cloud-credential-breach",
   "publishedAt": "2026-12-21",
   "severity": "critical",
   "sourceName": "ThreatTicker (Ivanti/Nomios UK/The Hacker News)",
   "sourceUrl": "https://threatticker.com/news/ivanti-pulls-itsm-cloud-offline-after-attackers-used-stolen-integration-secrets",
-  "summaryKo": "Ivanti는 공격자가 자격증명 저장소에 접근해 고객 연동 시크릿으로 일부 Microsoft 365 테넌트에 로그인한 사실이 확인돼 12월 21일 클라우드 ITSM 서비스를 전면 중단했다. 연동은 애플리케이션으로 인증하므로 탈취된 시크릿은 사용자 비밀번호·MFA 없이 동작했고, Nomios UK는 Entra 앱 로그인 성공·실패 후 Microsoft Graph 요청을 관측했다. Ivanti는 제로데이로 보지 않으며 ARTEX라는 자동화 도구 소행으로 보고, 복구 시점은 제시하지 않았다.",
-  "summaryOriginal": "Ivanti suspended its cloud-hosted ITSM service on December 21 after attackers accessed its credential store and used customers' integration secrets to sign in to a limited number of Microsoft 365 tenants. Because integrations authenticate as applications, the stolen secrets worked without a user password or MFA; Nomios UK saw failed and successful Entra app sign-ins followed by Microsoft Graph requests. Ivanti says it does not believe a zero-day was involved, attributes the activity to an automated tool it calls ARTEX, and has given no restoration estimate.",
-  "tag": "크리티컬·자격증명 탈취",
+  "summaryKo": "Ivanti는 공격자가 자격증명 저장소에 접근해 고객 연동 시크릿으로 일부 Microsoft 365 테넌트에 로그인한 사실이 확인돼 12월 21일 클라우드 ITSM 서비스를 전면 중단했다. 연동은 애플리케이션으로 인증하므로 탈취된 시크릿은 사용자 비밀번호·MFA 없이 동작했고, Nomios UK는 Entra 앱 로그인 성공·실패 후 Microsoft Graph 요청을 관측했다. Ivanti는 제로데이로 보지 않으며 ARTEX라는 자동화 도구 소행으로 보고, 복구 시점은 제시하지 않았다. Microsoft는 이후 이 활동을 AI 보조가 의심되는 캠페인 Storm-3429로 연결했다. 12월 19일부터 Ivanti 서비스 주체와 Entra ID 앱 연동을 노려, 사용자 대화형 로그인 없이 앱 자격증명으로 Microsoft Graph에 접근해 정찰·메일함 검색·지속성 확보를 했다는 것이다.",
+  "summaryOriginal": "Ivanti suspended its cloud-hosted ITSM service on December 21 after attackers accessed its credential store and used customers' integration secrets to sign in to a limited number of Microsoft 365 tenants. Because integrations authenticate as applications, the stolen secrets worked without a user password or MFA; Nomios UK saw failed and successful Entra app sign-ins followed by Microsoft Graph requests. Ivanti says it does not believe a zero-day was involved, attributes the activity to an automated tool it calls ARTEX, and has given no restoration estimate. Microsoft later linked the activity to a suspected AI-assisted campaign it tracks as Storm-3429, targeting Ivanti service principals and Entra ID application integrations since December 19, using application credentials to access Microsoft Graph, conduct reconnaissance, search mailboxes and establish persistent access without interactive user sign-ins.",
+  "tag": "크리티컬·자격증명 탈취·AI 자동화 의심",
   "titleKo": "Ivanti, 탈취된 연동 시크릿으로 고객 Microsoft 365에 접근한 공격에 ITSM Cloud 전면 중단",
   "titleOriginal": "Ivanti pulls ITSM Cloud offline after attackers used stolen integration secrets to reach customer Microsoft 365 tenants",
-  "updatedAt": "2026-12-22T07:00:00+09:00"
+  "updatedAt": "2026-12-22T16:00:00+09:00"
+ },
+ {
+  "actionKo": "온라인 고객은 Microsoft Entra ID에서 Click 앱 등록의 클라이언트 시크릿을 제거하고, 추가 공지 전까지 대체 시크릿을 Click에 입력하지 말 것. 온프레미스 고객은 Click 앱 서비스 계정 비밀번호 변경. 앱 로그인 활동에서 낯선 계정·권한·시크릿 추가를 점검하고 앱 소유자 계정 MFA를 확인. Huntress가 지목한 대역(38.179.74.0/24, 149.126.93.0/24, 154.64.155.0/24)과 Python-urllib/requests User-Agent 흔적 확인.",
+  "category": "공급망",
+  "id": "2026-12-22-clickdimensions-app-secret-abuse",
+  "publishedAt": "2026-12-22",
+  "severity": "critical",
+  "sourceName": "The Hacker News (Huntress/Click)",
+  "sourceUrl": "http://thehackernews.com/2026/12/clickdimensions-takes-platform-offline.html",
+  "summaryKo": "마케팅 자동화 플랫폼 Click(구 ClickDimensions)이 고객 앱 시크릿의 무단 악용 보고에 따라 12월 22일 서비스를 임시 중단했다. Huntress는 자사가 모니터링하는 Microsoft 365·Google Workspace 테넌트 18곳에서 악용을 탐지했고, 시크릿으로 Dataverse·Azure Resource Manager·Microsoft Graph 토큰을 발급받았으며, 한 테넌트에서는 앱 소유자의 비밀번호 전용 계정을 탈취해 앱 3개에 새 시크릿 6개를 추가했다. 앱 시크릿을 얻으면 서비스 주체로 인증해 부여된 권한을 그대로 쓸 수 있다. Huntress는 탐지된 고객의 시크릿을 대신 폐기했다.",
+  "summaryOriginal": "Marketing automation platform Click (formerly ClickDimensions) took its service offline on December 22 amid reports of unauthorized abuse of customer application secrets. Huntress detected the abuse across 18 Microsoft 365 or Google Workspace tenants it monitors; the secrets were used to obtain tokens for Dataverse, Azure Resource Manager and Microsoft Graph, and in one tenant the attacker took over the app owner's password-only identity and added six new secrets across three apps. Anyone holding an app secret can authenticate as the service principal with whatever permissions the app was granted. Huntress revoked the secrets for affected customers where the activity was detected.",
+  "tag": "크리티컬·앱 시크릿 악용·서비스 중단",
+  "titleKo": "ClickDimensions, 고객 앱 시크릿 악용으로 플랫폼 중단 — 테넌트 18곳에서 탐지",
+  "titleOriginal": "ClickDimensions Takes Platform Offline as Hackers Abuse App Secrets Across 18 Tenants",
+  "updatedAt": "2026-12-22T16:00:00+09:00"
  },
  {
   "actionKo": "CatDV Server를 10.8.1 이상으로 즉시 업그레이드(인터넷 노출 우선). 패치 후에도 공격자가 만든 관리자 계정은 남으므로 전체 관리자 계정·로그를 감사해 출처 불명 계정 세션 종료·증거 보존.",

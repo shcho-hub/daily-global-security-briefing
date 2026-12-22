@@ -67,12 +67,12 @@
   "tag": "하이·AI 공급망",
   "sourceName": "The Hacker News (JFrog)",
   "sourceUrl": "http://thehackernews.com/2026/12/nearly-5000-fake-ai-agent-skills-flood.html",
-  "summaryKo": "JFrog는 AI 코딩 에이전트용 스킬 디렉터리 skills.sh에 가짜 스킬 약 4,980개 이상이 유입돼 인위적인 설치 수로 순위를 끌어올리고 있다고 밝혔다. 분석한 샘플은 설치 즉시 번들 스크립트 실행을 지시해 Windows 인포스틸러(dxgibudget.exe)를 내려받으며, 브라우저 비밀번호·쿠키, 지갑 확장, Steam/Roblox 세션 등을 노린다. 공개 시점까지 확인된 피해자는 없었고, 일부 스킬은 디렉터리의 보안 감사를 통과하기도 했다.",
+  "summaryKo": "JFrog는 AI 코딩 에이전트용 스킬 디렉터리 skills.sh에 가짜 스킬 약 4,980개 이상이 유입돼 인위적인 설치 수로 순위를 끌어올리고 있다고 밝혔다. 분석한 샘플은 설치 즉시 번들 스크립트 실행을 지시해 Windows 인포스틸러(dxgibudget.exe)를 내려받으며, 브라우저 비밀번호·쿠키, 지갑 확장, Steam/Roblox 세션 등을 노린다. 공개 시점까지 확인된 피해자는 없었고, 일부 스킬은 디렉터리의 보안 감사를 통과하기도 했다. JFrog는 이후 규모를 총 약 9,100개로 갱신했다. surge.sh 호스트 33곳의 3,778개에 같은 날 등장한 GitHub '-kit' 저장소 448곳의 5,327개를 더한 수치로, 최소 규모라고 밝혔다.",
   "actionKo": "출처 불명 스킬 설치 금지, SKILL.md에 설치 즉시 스크립트 실행 지시가 있는지 확인. 설치한 적 있으면 %LOCALAPPDATA%의 dxgibudget.exe·icmhost.exe 확인, 세션·토큰 폐기와 비밀번호 변경을 깨끗한 기기에서 수행.",
-  "summaryOriginal": "JFrog said thousands of fake skills for AI coding agents have flooded skills.sh, with about 4,980 or more entries tied to the campaign and install counts that look artificial. In sampled skills, SKILL.md orders the agent to run a bundled script immediately on install, dropping a Windows infostealer (dxgibudget.exe) that targets browser passwords and cookies, wallet extensions, and Steam/Roblox sessions. No victims had been seen at publication, and some campaign skills passed the directory's security audits.",
+  "summaryOriginal": "JFrog said thousands of fake skills for AI coding agents have flooded skills.sh, with about 4,980 or more entries tied to the campaign and install counts that look artificial. In sampled skills, SKILL.md orders the agent to run a bundled script immediately on install, dropping a Windows infostealer (dxgibudget.exe) that targets browser passwords and cookies, wallet extensions, and Steam/Roblox sessions. No victims had been seen at publication, and some campaign skills passed the directory's security audits. JFrog later updated its count to about 9,100 campaign skills in total: 3,778 on 33 surge.sh hosts plus 5,327 in 448 GitHub '-kit' repositories that appeared the same day, which it calls a floor.",
   "titleKo": "가짜 AI 에이전트 스킬 약 5,000개, skills.sh 순위 장악해 Windows 인포스틸러 유포",
   "titleOriginal": "Nearly 5,000 Fake AI Agent Skills Flood skills.sh Rankings to Spread a Windows Infostealer",
-  "updatedAt": "2026-12-21T22:10:00+09:00"
+  "updatedAt": "2026-12-22T10:00:00+09:00"
  },
  {
   "category": "AI 보안",

@@ -45,6 +45,36 @@
   "updatedAt": "2026-12-23T07:00:00+09:00"
  },
  {
+  "actionKo": "Mirth Connect 4.7.0 이상, BridgeLink 26.3.1 이상, Open Integration Engine 4.6.1 이상으로 업그레이드하고 기본 관리자 비밀번호 변경, API 포트는 신뢰망으로만 제한. mcservice.exe·Java 런타임이 실행한 cmd/powershell/sh 자식 프로세스와 mirth.properties 읽기, 자격증명 탐색 흔적 점검.",
+  "category": "취약점",
+  "id": "2026-12-23-mirth-connect-default-credentials-exploited",
+  "publishedAt": "2026-12-22",
+  "severity": "critical",
+  "sourceName": "ForeThreat (Palo Alto Networks Unit 42/CISA)",
+  "sourceUrl": "https://forethreat.com/news/mirth-connect-cve-2026-128050-default-credentials-exploited-dec-2026/",
+  "summaryKo": "Palo Alto Networks Unit 42는 12월 22일, Mirth Connect·BridgeLink·Open Integration Engine의 CVE-2026-128050이 공개 후 13시간도 안 된 12월 2일부터 악용됐다고 보고했다. 기본 자격증명 취약점(CVSS v3.1 9.8)은 새 인스턴스가 기본 관리자 비밀번호를 바꾸지 않고 API 포트를 노출한 경우(Mirth Connect는 RBAC 제한도 없을 때) 성립하며, 공격자는 로그인해 임의 스크립트를 실행하는 채널을 만들 수 있다. Unit 42는 mcservice.exe에서 실행된 셸 명령, mirth.properties 읽기, SSH 키·AWS 자격증명·PowerShell 기록·LLM API 키 탐색과 Monero 채굴 풀 연결 시도를 관측했다. 12월 22일 기준 CISA KEV에는 없다.",
+  "summaryOriginal": "Palo Alto Networks Unit 42 reported on December 22 that attackers exploited CVE-2026-128050 in Mirth Connect, BridgeLink and Open Integration Engine starting December 2, less than 13 hours after disclosure. The default-credentials flaw (CVSS v3.1 9.8) applies when a new instance keeps the default admin password and exposes its API port, without RBAC limits in Mirth Connect; an attacker can log in and create channels that run arbitrary scripts. Unit 42 saw shell commands spawned by mcservice.exe, reads of mirth.properties, and searches for SSH keys, AWS credentials, PowerShell history and LLM API keys, plus attempted connections to a Monero mining pool. The flaw was not in CISA's KEV catalog as of December 22.",
+  "tag": "크리티컬·실제 악용·기본 비밀번호",
+  "titleKo": "의료 연동 Mirth Connect 기본 비밀번호 취약점(CVE-2026-128050, CVSS 9.8) 실제 악용 — 공개 13시간 내 클라우드·AI API 키 탈취 시도",
+  "titleOriginal": "Unit 42 reports exploitation of Mirth Connect default credentials flaw CVE-2026-128050 to harvest cloud and AI API keys",
+  "updatedAt": "2026-12-23T10:00:00+09:00"
+ },
+ {
+  "actionKo": "NVIDIA Dynamo를 공식 저장소 기준 1.6.0 이상으로 업그레이드. 패치 전에는 Dynamo 서비스 네트워크 접근을 신뢰 호스트로 제한하고 1.5.9 이하 Linux 배포 현황 파악.",
+  "category": "AI 보안",
+  "id": "2026-12-23-nvidia-dynamo-deserialization-rce",
+  "publishedAt": "2026-12-22",
+  "severity": "critical",
+  "sourceName": "IONIX (NVIDIA Security Bulletin 5916)",
+  "sourceUrl": "https://www.ionix.io/threat-center/cve-2026-67467/",
+  "summaryKo": "NVIDIA의 12월 22일 보안 게시판은 Linux용 NVIDIA Dynamo 0~1.5.9 버전의 크리티컬 신뢰할 수 없는 데이터 역직렬화 취약점 CVE-2026-67467(CWE-502, CVSS 9.8)을 다룬다. 비인증 네트워크 공격자가 악용할 수 있으며, NVIDIA는 성공 시 코드 실행·데이터 변조·서비스 거부·정보 노출로 이어질 수 있다고 밝혔다. 권고는 취약한 구성요소나 엔드포인트를 밝히지 않았고 공개 시점까지 공개 PoC는 확인되지 않았으며, 악용 보고도 없다.",
+  "summaryOriginal": "NVIDIA's December 22 security bulletin covers CVE-2026-67467, a critical deserialization of untrusted data flaw (CWE-502, CVSS 9.8) in NVIDIA Dynamo for Linux versions 0 through 1.5.9. An unauthenticated network attacker can exploit it, and NVIDIA says successful exploitation might lead to code execution, data tampering, denial of service and information disclosure. The advisory does not name the vulnerable component or endpoint, and no public proof-of-concept was identified at publication; no exploitation was reported.",
+  "tag": "크리티컬·비인증 RCE·AI 인프라",
+  "titleKo": "NVIDIA Dynamo 비인증 역직렬화 취약점(CVE-2026-67467, CVSS 9.8) — 코드 실행 가능, 1.6.0 업데이트 필요",
+  "titleOriginal": "CVE-2026-67467 – Unauthenticated Deserialization of Untrusted Data (potential RCE) – NVIDIA Dynamo",
+  "updatedAt": "2026-12-23T10:00:00+09:00"
+ },
+ {
   "actionKo": "저장소 내 AI 에이전트 설정 파일(Claude Code·Gemini·Cursor 등)을 코드처럼 검토하고 출처 불명 설정이 실행되지 않게 통제. GitHub 토큰·클라우드 시크릿·SSH 키 등 노출 가능 자격증명은 파일 삭제만으로 끝내지 말고 교체. 조직 전체 에이전트 설정 파일 현황과 실행 명령을 파악.",
   "category": "AI 보안",
   "id": "2026-12-23-ai-hulud-agent-worm",
@@ -73,5 +103,50 @@
   "titleKo": "Rhysida, 미국 First Community Credit Union 회원 데이터 1.17TB 탈취·공개 주장 — 신용조합은 미확인",
   "titleOriginal": "Reports Claim CU Data Breached, Including a Terabyte of Member Info From 1 CU",
   "updatedAt": "2026-12-23T07:00:00+09:00"
+ },
+ {
+  "actionKo": "유사 CI 운영 조직은 서명·클라우드 자격증명이 있는 환경에 필수 검토자와 릴리스 브랜치 제한을 적용하고, 모든 브랜치에서 .github/workflows 변경을 룰셋으로 통제. 저장된 클라우드 키는 단기 OIDC 자격증명으로 교체하고, 브랜치 생성→신규 워크플로 실행→수분 내 삭제 패턴을 탐지.",
+  "category": "AI 보안",
+  "id": "2026-12-23-open-interpreter-ci-secrets",
+  "publishedAt": "2026-12-22",
+  "severity": "high",
+  "sourceName": "SafeDep",
+  "sourceUrl": "https://safedep.io/blog/open-interpreter-ci-secret-theft",
+  "summaryKo": "12월 22일 Open Interpreter에 쓰기 권한이 있는 기존 기여자의 GitHub 계정이 프로젝트 저장소 3곳에 CI 시크릿 덤프용 워크플로를 푸시했다. 워크플로는 데스크톱 앱 릴리스용 Apple·Azure·AWS 자격증명을 포함해 서로 다른 시크릿 22개를 지정했고, GitHub 로그 마스킹을 피하려고 각 값을 16진수로 출력했다. 병합·검토 없이 25분 안에 실행 5건이 모두 성공했고 하나는 production-release 환경에 닿았으며, 브랜치는 몇 분 안에 삭제되고 실행 로그는 모두 404라 출력 내용을 확인할 수 없다. SafeDep는 계정이 탈취됐을 가능성이 크다고 보지만 공개 데이터로 증명할 수는 없고, 변조된 릴리스는 찾지 못했다.",
+  "summaryOriginal": "On December 22, a GitHub account with write access to Open Interpreter, belonging to an established contributor, pushed workflows built to dump CI secrets to three of the project's repositories. The workflows named 22 different secrets, including the Apple, Azure and AWS credentials used to release its desktop app, and printed each value as hex to bypass GitHub log masking. All five runs succeeded in under 25 minutes with no merge or review, one reaching the production-release environment; branches were deleted within minutes and all run logs now return 404, so what was printed cannot be verified. SafeDep assesses the account was probably compromised, though public data cannot prove it, and found no tampered release.",
+  "tag": "하이·AI 공급망·CI 시크릿 노출 의심",
+  "titleKo": "Open Interpreter 저장소 3곳 CI에 시크릿 덤프 워크플로 — 서명 자격증명 포함 22개 시크릿 노출로 취급 필요",
+  "titleOriginal": "Open Interpreter CI Attack Targets 22 Secrets in Three Repositories",
+  "updatedAt": "2026-12-23T10:00:00+09:00"
+ },
+ {
+  "actionKo": "iPhone·iPad를 iOS/iPadOS 27.3.1로 즉시 업데이트하고 MDM으로 미적용 기기 잔존 여부 확인. 표적 공격 대상 가능성이 있는 사용자는 업데이트를 우선 적용.",
+  "category": "취약점",
+  "id": "2026-12-23-apple-mobilebackup-kev-followup",
+  "publishedAt": "2026-12-22",
+  "severity": "high",
+  "sourceName": "CISA",
+  "sourceUrl": "https://www.cisa.gov/news-events/alerts/2026/12/22/cisa-adds-two-known-exploited-vulnerabilities-catalog",
+  "summaryKo": "CISA는 12월 22일, 27.3.1에서 수정된 Apple iOS·iPadOS MobileBackup SQL 주입 취약점 CVE-2026-145459를 실제 악용 증거를 근거로 ServiceNow AI Platform 취약점과 함께 악용 확인 목록(KEV)에 등재했다. 백업 중 조작된 SQLite 데이터베이스를 처리하면 임의 코드 실행으로 이어질 수 있다. 연방 기관 조치 기한은 2026년 12월 25일이다.",
+  "summaryOriginal": "CISA added CVE-2026-145459, the Apple iOS and iPadOS MobileBackup SQL injection flaw fixed in 27.3.1, to its Known Exploited Vulnerabilities catalog on December 22, based on evidence of active exploitation, alongside the ServiceNow AI Platform flaw. Processing a maliciously crafted SQLite database during backup may lead to arbitrary code execution. The federal remediation due date is December 25, 2026.",
+  "tag": "하이·후속·KEV 등재",
+  "titleKo": "[후속] Apple iPhone 제로데이(CVE-2026-145459, CVSS 7.0) CISA KEV 등재 — 연방 조치 기한 12월 25일",
+  "titleOriginal": "CISA Adds Two Known Exploited Vulnerabilities to Catalog",
+  "updatedAt": "2026-12-23T10:00:00+09:00"
+ },
+ {
+  "actionKo": "Yazio 사용자는 실제 구독·청구 내역을 인용한 피싱에 주의하고 의심 메일은 열지 말 것. Polar 연동 사용자는 재연결해 동기화 재설정. 분석 환경에 개인정보를 모으는 조직은 기술 자격증명 관리와 접근 탐지를 점검.",
+  "category": "정책",
+  "id": "2026-12-23-yazio-data-breach-26-5m",
+  "publishedAt": "2026-12-21",
+  "severity": "high",
+  "sourceName": "BleepingComputer",
+  "sourceUrl": "https://www.bleepingcomputer.com/news/security/yazio-data-breach-exposes-personal-data-of-265-million-users/",
+  "summaryKo": "칼로리 추적 앱 Yazio의 내부 데이터 분석 환경이 침해돼 최소 2,650만 명의 개인정보가 노출됐다고 캘리포니아·텍사스에 제출된 통지서가 밝혔다. 사고는 12월 2일 처음 공개됐고, 침해는 11월 15일 발생해 사흘 뒤 발견됐다. 노출 가능 정보에는 이름, 이메일, 생년월일, 체중·키·식단 목표, 구독·청구 정보, 도시·우편번호, Polar 등 연동 서비스 데이터가 포함된다. Yazio는 비밀번호·전체 카드번호·계좌번호는 유출되지 않았고 데이터 수정·삭제도 없었으며 공개·악용 증거를 찾지 못했다고 밝혔다. 접근을 차단하고 탈취된 자격증명·키를 교체했으며 Polar 토큰을 폐기했다.",
+  "summaryOriginal": "Calorie-tracking app Yazio suffered a breach of an internal data analytics environment, first disclosed December 2, that exposed personal information of at least 26.5 million users, according to notification letters filed in California and Texas. The compromise occurred November 15 and was discovered three days later. Potentially exposed data includes full names, email addresses, dates of birth, weight, height and dietary goals, subscription and invoice information, city and postal code, and data from connected services such as Polar. Yazio says passwords, full credit card and bank account numbers were not compromised, no data was modified or deleted, and it has found no evidence of publication or misuse; it blocked access, replaced compromised credentials and keys, and revoked Polar tokens.",
+  "tag": "하이·대규모 개인정보 유출",
+  "titleKo": "독일 칼로리 앱 Yazio 개인정보 2,650만 명 유출 — 이름·생년월일·체중·구독 정보 포함",
+  "titleOriginal": "Yazio data breach exposes personal data of 26.5 million users",
+  "updatedAt": "2026-12-23T10:00:00+09:00"
  }
 ]

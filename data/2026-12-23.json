@@ -90,6 +90,21 @@
   "updatedAt": "2026-12-23T16:00:00+09:00"
  },
  {
+  "actionKo": "모든 HX 어플라이언스의 Security Content 버전을 확인(대부분 999.108/999.208 이상, HX Primary 5.3.0~5.3.2는 999.109/999.209, HX-DMZ 10.0.4·10.0.5는 999.110/999.210과 HX-DMZ Hotfix 1 필수). 자동 업데이트 도달을 가정하지 말고, HX-DMZ는 네트워크 분리 후 적용. 침해 의심 어플라이언스는 공식 침해 지표로 점검하고 재부팅 후 깨끗함을 확인, 침해 징후 시 신뢰 키 교체와 에이전트 재배포. 컨트롤러 직접 인터넷 접근과 관리 포트 3000을 신뢰 IP로 제한.",
+  "category": "취약점",
+  "id": "2026-12-23-trellix-hx-zeroday-exploited",
+  "publishedAt": "2026-12-23",
+  "severity": "critical",
+  "sourceName": "Cyber Security News (Trellix)",
+  "sourceUrl": "https://cybersecuritynews.com/trellix-hx-zero-day-vulnerability/",
+  "summaryKo": "Trellix는 소수 고객의 보고를 받아 12월 5일, 수정 전 HX 어플라이언스 제로데이가 악용됐음을 확인했다. HX 컨트롤러의 에이전트용 웹 서비스에 네트워크 접근이 가능한 비인증 공격자는 인터넷 노출 어플라이언스를 장악할 수 있다. 업데이트는 CVE-2026-13403(CVSS v4.0 10.0, SSRF에서 원격 명령 실행), CVE-2026-107105(9.2, 인가 우회·무제한 파일 업로드), CVE-2026-107101(9.2, Host 헤더 주입 인증 우회)를 다룬다. Trellix는 어느 CVE가 악용됐는지는 밝히지 않았다. 12월 7일 Hotfix 22, 12월 12일 자동 Hotfix 25 배포 시작, 12월 14일 탐지 업데이트, 12월 16일 HX-DMZ 수정과 침해 지표 갱신이 이어졌다.",
+  "summaryOriginal": "Trellix confirmed on December 5 that attackers exploited a zero-day in its HX appliances before a fix was available, after reports from a small number of customers. An unauthenticated attacker with network access to the HX controller's agent-facing web service could take control of an internet-facing appliance. Updates address CVE-2026-13403 (CVSS v4.0 10.0, SSRF leading to remote command execution), CVE-2026-107105 (9.2, authorization bypass and unrestricted file upload) and CVE-2026-107101 (9.2, authentication bypass via Host header injection); Trellix does not say which CVE was used. Hotfix 22 was released December 7, automatic Hotfix 25 deployment began December 12, detection updates followed December 14, and an HX-DMZ fix with updated indicators came December 16.",
+  "tag": "크리티컬·제로데이 실제 악용",
+  "titleKo": "Trellix HX 보안 어플라이언스 제로데이 실제 악용 확인(CVE-2026-13403, CVSS 10.0) — 비인증 명령 실행으로 어플라이언스 장악 가능",
+  "titleOriginal": "Trellix Confirms Hackers Exploiting Zero-Day Vulnerability in HX Security Appliances",
+  "updatedAt": "2026-12-23T19:00:00+09:00"
+ },
+ {
   "actionKo": "저장소 내 AI 에이전트 설정 파일(Claude Code·Gemini·Cursor 등)을 코드처럼 검토하고 출처 불명 설정이 실행되지 않게 통제. GitHub 토큰·클라우드 시크릿·SSH 키 등 노출 가능 자격증명은 파일 삭제만으로 끝내지 말고 교체. 조직 전체 에이전트 설정 파일 현황과 실행 명령을 파악.",
   "category": "AI 보안",
   "id": "2026-12-23-ai-hulud-agent-worm",
@@ -268,6 +283,36 @@
   "titleKo": "튀르키예 거래소 Paribu 핫월렛 보안 사고로 출금 중단 — 온체인 분석은 약 1,336만 달러 유출 추적(미확인)",
   "titleOriginal": "Paribu halts withdrawals after hot wallet incident",
   "updatedAt": "2026-12-23T16:00:00+09:00"
+ },
+ {
+  "actionKo": "방산·항공우주 공급망 조직은 JFrog Artifactory 등 인터넷 노출 관리 서비스의 관리자 계정·익명 접근을 점검하고, AI 플랫폼(Open WebUI 등) 노출 여부 확인. 자동화 스캐닝·익스플로잇 시도를 전제로 탐지 룰과 자격증명 유출 모니터링 강화, 표적 목록 등재 가능성만으로 침해를 단정하지 말고 접근 로그로 확인.",
+  "category": "AI 보안",
+  "id": "2026-12-23-huntio-ai-agents-defense-suppliers",
+  "publishedAt": "2026-12-21",
+  "severity": "high",
+  "sourceName": "Hunt.io",
+  "sourceUrl": "https://hunt.io/blog/ai-agents-targeting-aerospace-defense-suppliers",
+  "summaryKo": "Hunt.io는 미국·유럽 방산·항공우주·국립연구 기관을 상대로 AI 에이전트가 표적 순위 선정, 익스플로잇 워커 실행, 결과 판단, 다음 실행 큐잉까지 공격 루프 대부분을 수행한 노출 작업공간 4곳을 발견했다. 사람이 표적 목록과 범위를 정했다. 한 노드에는 방산·항공우주 공급업체 130곳이 있었고, ARTEX 프레임워크는 130개 조직을 표적해 26곳에서 발견 사항이 있었으며, JFrog Artifactory 스윕은 약 320대를 테스트해 138대에서 관리자 접근을 얻고 유럽 항공우주 제조사의 서버에서 명령을 실행했다. Hermes 파이프라인은 DeepSeek·Grok, ARTEX는 DeepSeek 백엔드를 썼고, Hunt.io는 보고서 사전본을 CISA와 각국 CERT에 공유했다. 상당 부분은 표적 정찰이지만 일부는 확인된 침해다.",
+  "summaryOriginal": "Hunt.io found four exposed attacker workspaces where AI agents ran most of the attack loop — ranking targets, launching exploit workers, judging results and queuing the next run — against defense, aerospace and national research targets in the US and Europe, while a human seeded target lists and set scope. One node listed 130 defense and aerospace suppliers; the ARTEX framework targeted 130 organizations with findings at 26, and a JFrog Artifactory sweep tested about 320 hosts and gained admin access to 138, including running commands on a European aerospace manufacturer's server. The Hermes pipeline ran on DeepSeek and Grok backends and ARTEX on DeepSeek; Hunt.io shared the report in advance with CISA and national CERTs. Much of the material is targeting, but some is confirmed compromise.",
+  "tag": "하이·AI 자율 공격·방산 공급망",
+  "titleKo": "자율 AI 에이전트, 미국·유럽 항공우주·방산 공급업체 130곳 이상 표적 — Hunt.io, 노출된 공격자 작업공간 4곳 발견",
+  "titleOriginal": "Autonomous AI Agents Targeted 130+ US and European Aerospace & Defense Suppliers",
+  "updatedAt": "2026-12-23T19:00:00+09:00"
+ },
+ {
+  "actionKo": "Guitar Center 온라인 구매자는 통지 수령 여부와 카드 명세의 낯선 결제를 확인하고 필요 시 카드 재발급 요청, Guitar Center·결제 사칭 피싱 주의. 조직은 레거시 프록시·미사용 클라우드 앱의 내장 API 키와 SSRF 경로를 제거하고, 암호화 키를 데이터와 분리 보관하며 오래된 주문 기록 보유 범위를 점검.",
+  "category": "데이터 탈취",
+  "id": "2026-12-23-guitar-center-payment-card-breach",
+  "publishedAt": "2026-12-22",
+  "severity": "high",
+  "sourceName": "ForeThreat (Iowa Attorney General notice/The Record)",
+  "sourceUrl": "https://forethreat.com/news/guitar-center-data-breach-dec-2026/",
+  "summaryKo": "Guitar Center의 아이오와주 검찰총장 통지에 따르면 침입자는 레거시 클라우드 앱에 내장된 API 키로 내부 검색 컴포넌트에 접근한 뒤, 공개 노출된 레거시 프록시의 SSRF 취약점으로 내부 전자상거래 거래 데이터베이스를 조회해 11월 27일 파일을 반출했다. 파일에는 2015년부터 2026년 11월 27일까지의 온라인 주문 기록으로 이름·주소·이메일·전화번호·결제카드 번호·만료일이 들었고 CVV는 없었으며, 카드 번호는 암호화돼 있었으나 암호화 키까지 탈취됐다. 오리건주 제출 자료 기준 영향 인원은 4,372,397명이고 통지는 12월 23일 발송됐으며, 아이오와 영향 주민 약 87%는 만료된 카드만 파일에 있었다.",
+  "summaryOriginal": "Guitar Center's notice to the Iowa Attorney General says an intruder used an API key embedded in a legacy cloud application to reach an internal search component, then exploited a server-side request forgery flaw in a publicly reachable legacy proxy to query the internal e-commerce transaction database and transfer out a file on November 27. The file held online order records from 2015 to November 27, 2026, including names, mailing and email addresses, phone numbers, payment card numbers and expiration dates, but no CVVs; the card numbers were encrypted, yet the encryption key was also taken. Oregon filings list 4,372,397 people affected, with notices sent December 23; about 87 percent of affected Iowa residents had only expired cards in the file.",
+  "tag": "하이·결제카드 437만 명",
+  "titleKo": "미국 Guitar Center, 레거시 프록시 SSRF로 결제카드 정보 4,372,397명 유출 — 암호화 키까지 탈취",
+  "titleOriginal": "Guitar Center breach exposed payment card data of 4,372,397 people through a legacy proxy flaw, Iowa notice says",
+  "updatedAt": "2026-12-23T19:00:00+09:00"
  },
  {
   "actionKo": "Queensland Health 면허·허가 보유자는 공식 통지를 확인하고 면허 정보를 인용한 사칭 메일·문자·전화에 주의, 링크가 아닌 공식 웹사이트 연락처로 확인할 것. 제3자 플랫폼을 쓰는 조직은 공급업체 접근 로그와 초기 심각도 평가 절차를 점검.",

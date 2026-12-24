@@ -1,5 +1,20 @@
 [
   {
+    "id": "2026-12-24-forgejo-actions-secrets-exploited",
+    "category": "취약점",
+    "severity": "critical",
+    "tag": "크리티컬·실제 악용",
+    "titleOriginal": "Forgejo Actions Flaw Exposes Secrets, Exploited (CVE-2026-159194)",
+    "titleKo": "Forgejo Actions 취약점으로 저장소 시크릿 탈취 가능(CVE-2026-159194, CVSS 9.9) — 실제 악용 확인, 15.0.15·17.0.5 업데이트 필요",
+    "summaryOriginal": "A Forgejo pull request can set its base to a commit reference instead of a branch, letting a signed-in user run a pull_request_target workflow with the repository's secrets. The CVE record rates it CVSS 9.9 and says it was exploited in the wild in December 2026; Codeberg confirmed use against the Forgejo organisation. Fixed in 15.0.15 and 17.0.5; 16.x has no fix.",
+    "summaryKo": "Forgejo 풀 리퀘스트의 base를 브랜치가 아닌 커밋 참조로 지정하면 로그인한 사용자가 저장소 시크릿에 접근하는 pull_request_target 워크플로를 실행할 수 있다. CVE 기록은 CVSS 9.9로 평가하며 2026년 12월 실제 악용을 명시했고, Codeberg도 Forgejo 조직 대상 사용을 확인했다. 15.0.15와 17.0.5에서 수정됐고 16.x는 수정 버전이 없다.",
+    "actionKo": "Forgejo 17.0.5 또는 LTS 15.0.15로 즉시 업데이트하고(16.x는 17.0.5로 이동), 업데이트 전까지 Actions를 비활성화하라. base가 실제 브랜치가 아닌 PR과 pull_request_target 실행 이력을 점검하고 의심 시 저장소 시크릿·러너 자격증명을 교체하라.",
+    "sourceName": "Ostorlab",
+    "sourceUrl": "https://blog.ostorlab.co/forgejo-actions-flaw-secrets-cve-2026-159194.html",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24T19:00:00+09:00"
+  },
+  {
     "actionKo": "자체 가입이 불필요하면 mms.user.invitationOnly=true로 초대 전용 전환(완전 차단 여부는 미확인), Ops Manager 웹 접근 제한, 비밀번호 재설정·로그인 감사 로그 점검, MongoDB 보안 공지에서 수정 빌드 확인. 7.x/8.0 계열은 7.0.23/8.0.25로 업데이트 후 서비스 재시작, 로컬 비밀번호 없는 계정의 비밀번호 재설정과 감사 로그의 재설정 자격증명 노출 점검.",
     "category": "취약점",
     "id": "2026-12-24-mongodb-ops-manager-global-owner-reset",
@@ -58,6 +73,36 @@
     "titleKo": "Grafana SQL Expressions 경쟁 조건(CVE-2026-142621, CVSS 9.2) — Viewer 권한으로 코드 실행 가능",
     "titleOriginal": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
     "updatedAt": "2026-12-24T07:00:00+09:00"
+  },
+  {
+    "id": "2026-12-24-open-webui-terminal-preview-rce",
+    "category": "AI 보안",
+    "severity": "critical",
+    "tag": "크리티컬·AI 플랫폼 RCE",
+    "titleOriginal": "Open WebUI Terminal Preview Escape to Host RCE (CVE-2026-154786)",
+    "titleKo": "Open WebUI 브라우저 미리보기 탈출로 터미널 서버 코드 실행(CVE-2026-154786, CVSS 9.6) — 0.13.5 이상 업데이트 필요",
+    "summaryOriginal": "A page previewed in the Open WebUI Browser tab can escape the preview path via parent-directory segments and reach the terminal server API, reading and writing files and running commands as the terminal service account. Versions 0.13.0-0.13.4 are affected when Tool Servers are enabled and a terminal server connection is configured; preview tokens have no expiry. No exploitation in the wild is reported.",
+    "summaryKo": "Open WebUI 브라우저 탭에서 미리보기한 페이지가 상위 디렉터리 구간으로 미리보기 경로를 탈출해 터미널 서버 API에 도달, 파일 읽기·쓰기와 터미널 서비스 계정 권한 명령 실행이 가능하다. Tool Servers가 켜지고 터미널 서버 연결이 구성된 0.13.0~0.13.4가 영향받으며 미리보기 토큰은 만료가 없다. 실제 악용 보고는 없다.",
+    "actionKo": "Open WebUI 0.13.5 이상으로 업데이트하라. 불가하면 Tool Servers를 끄거나(ENABLE_TOOL_SERVERS=false) 터미널 서버 연결을 제거하고, 신뢰할 수 없는 페이지를 미리보기한 이력이 있으면 터미널 호스트와 연결 키를 점검·교체하라.",
+    "sourceName": "Ostorlab",
+    "sourceUrl": "https://blog.ostorlab.co/open-webui-terminal-preview-rce-cve-2026-154786.html",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24T19:00:00+09:00"
+  },
+  {
+    "id": "2026-12-24-vmware-vm-escape-vmsa-2026-0012",
+    "category": "취약점",
+    "severity": "critical",
+    "tag": "크리티컬·VM 탈출",
+    "titleOriginal": "VMware security vulnerabilities – virtual machine escape possible",
+    "titleKo": "VMware 취약점 13건(VMSA-2026-0012) — CVSS 9.3 VM 탈출 3건 포함, 우회책 없이 업데이트만 가능",
+    "summaryOriginal": "Broadcom released updates closing 13 vulnerabilities in VMware ESX, vCenter, Workstation and Fusion. Three virtual-hardware flaws (CVE-2026-149556, CVE-2026-149557, CVE-2026-149558, each CVSS 9.3) let an attacker with administrator privileges inside a VM execute code on the host. There are no workarounds; Broadcom does not mention practical exploitation.",
+    "summaryKo": "Broadcom이 VMware ESX·vCenter·Workstation·Fusion 취약점 13건을 수정하는 업데이트를 배포했다. 가상 하드웨어 취약점 3건(CVE-2026-149556·149557·149558, 각 CVSS 9.3)은 VM 내 관리자 권한 공격자가 호스트에서 코드를 실행하게 한다. 우회책은 없으며 실제 악용 언급은 없다.",
+    "actionKo": "ESX 9.1.2.0/9.0.2.0200/8.0 U3m, vCenter 9.1.2.0100/9.0.2.0400/8.0 U3n, Workstation·Fusion 26H2, Remote Console 13.1.2로 업데이트하라. Cloud Foundation 등 파생 제품도 함께 확인하라.",
+    "sourceName": "B2B Cyber Security",
+    "sourceUrl": "https://b2b-cyber-security.de/en/Security-vulnerabilities-in-VMware%3A-Escape-from-virtual-machine-possible/",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24T19:00:00+09:00"
   },
   {
     "actionKo": "MiCollab 10.2.1.205/9.8.3.203, AWV는 10.3.0.18 이상 또는 패치 KB000128275 적용(MiVB SVI는 2.1.0.9-4). 패치 전에는 MiCollab 서비스를 신뢰망·VPN으로 제한하고 NuPoint·Client Service·AWV 비인증 요청 로그 점검.",
@@ -283,5 +328,20 @@
     "sourceUrl": "https://forethreat.com/news/microsoft-behind-the-prompts-agentic-attackers-conversations-dec-2026/",
     "publishedAt": "2026-12-23",
     "updatedAt": "2026-12-24T16:00:00+09:00"
+  },
+  {
+    "id": "2026-12-24-nhg-health-singapore-1-1m",
+    "category": "개인정보 유출",
+    "severity": "high",
+    "tag": "하이·의료 개인정보",
+    "titleOriginal": "Personal data of about 1.1 million people accessed in NHG Health cyber breach",
+    "titleKo": "싱가포르 NHG Health CRM 침해로 약 110만 명 개인정보 접근 — 이름·연락처·신분증 번호 포함, 진료기록은 제외",
+    "summaryOriginal": "NHG Health and Synapxe said personal data of about 1.1 million people in a CRM system was accessed without authorisation, including names, contact details, NRIC numbers, ages and chronic-disease administrative codes; medical records, card and banking data were not accessed. Access occurred three times in August-September via a vendor survey app weakness and a misused session key, detected on Dec 22. There is no evidence yet of download or extraction and no ransom demand.",
+    "summaryKo": "NHG Health와 Synapxe는 CRM 시스템의 약 110만 명 개인정보(이름·연락처·신분증 번호·나이·만성질환 행정 코드)에 무단 접근이 있었다고 밝혔다. 진료기록·카드·은행 정보는 접근되지 않았다. 8~9월 세 차례, 업체 설문 앱 약점과 오용된 세션 키를 통해 이뤄졌고 12월 22일 탐지됐다. 다운로드·반출 증거와 몸값 요구는 아직 없다.",
+    "actionKo": "유사한 인터넷 노출 설문·CRM 앱과 세션 키 관리, 업체 서비스 계정을 점검하라. 영향 대상은 NHG Health·정부기관 사칭 피싱과 신원 도용에 주의해야 한다.",
+    "sourceName": "Channel NewsAsia",
+    "sourceUrl": "https://www.channelnewsasia.com/singapore/nhg-cybersecurity-incident-personal-data-synpaxe-6735791",
+    "publishedAt": "2026-12-24",
+    "updatedAt": "2026-12-24T19:00:00+09:00"
   }
 ]

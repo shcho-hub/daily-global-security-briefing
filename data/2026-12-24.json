@@ -1,18 +1,18 @@
 [
   {
-    "actionKo": "자체 가입이 불필요하면 mms.user.invitationOnly=true로 초대 전용 전환(완전 차단 여부는 미확인), Ops Manager 웹 접근 제한, 비밀번호 재설정·로그인 감사 로그 점검, MongoDB 보안 공지에서 수정 빌드 확인.",
+    "actionKo": "자체 가입이 불필요하면 mms.user.invitationOnly=true로 초대 전용 전환(완전 차단 여부는 미확인), Ops Manager 웹 접근 제한, 비밀번호 재설정·로그인 감사 로그 점검, MongoDB 보안 공지에서 수정 빌드 확인. 7.x/8.0 계열은 7.0.23/8.0.25로 업데이트 후 서비스 재시작, 로컬 비밀번호 없는 계정의 비밀번호 재설정과 감사 로그의 재설정 자격증명 노출 점검.",
     "category": "취약점",
     "id": "2026-12-24-mongodb-ops-manager-global-owner-reset",
     "publishedAt": "2026-12-23",
     "severity": "critical",
     "sourceName": "The Hacker News",
     "sourceUrl": "https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html",
-    "summaryKo": "MongoDB Ops Manager 비밀번호 재설정의 유니코드 대소문자 처리 불일치로, 기본값인 자체 가입이 켜진 설치에서는 비인증 공격자가 최고 권한 Global Owner를 포함한 다른 로컬 사용자의 비밀번호를 설정할 수 있다. 안정 빌드 8.0.29와 9.0.3이 영향 범위이며 12월 23일 기준 수정 버전은 공개되지 않았고, CISA는 알려진 악용이 없다고 기록했다.",
-    "summaryOriginal": "A Unicode case-handling mismatch in MongoDB Ops Manager password resets lets an unauthenticated attacker set another local user's password, including the Global Owner's, where self-registration is enabled by default. Stable builds 8.0.29 and 9.0.3 are affected and no fixed version was named as of December 23; CISA recorded no known exploitation.",
+    "summaryKo": "MongoDB Ops Manager 비밀번호 재설정의 유니코드 대소문자 처리 불일치로, 기본값인 자체 가입이 켜진 설치에서는 비인증 공격자가 최고 권한 Global Owner를 포함한 다른 로컬 사용자의 비밀번호를 설정할 수 있다. 안정 빌드 8.0.29와 9.0.3이 영향 범위이며 12월 23일 기준 수정 버전은 공개되지 않았고, CISA는 알려진 악용이 없다고 기록했다. 별도로 Ops Manager 7.0.0~7.0.23 미만, 8.0.0~8.0.25 미만의 CVE-2026-159120(CVSS 9.4)은 로컬 비밀번호가 저장되지 않은 계정(LDAP·SAML·OIDC에서 이전된 계정 등)의 유효한 비밀번호 재설정 자격증명을 노출할 수 있으며 7.0.23/8.0.25에서 수정된다.",
+    "summaryOriginal": "A Unicode case-handling mismatch in MongoDB Ops Manager password resets lets an unauthenticated attacker set another local user's password, including the Global Owner's, where self-registration is enabled by default. Stable builds 8.0.29 and 9.0.3 are affected and no fixed version was named as of December 23; CISA recorded no known exploitation. Separately, CVE-2026-159120 (CVSS 9.4) in Ops Manager 7.0.0 to before 7.0.23 and 8.0.0 to before 8.0.25 can expose a valid password-reset credential for accounts with no local password stored, such as accounts migrated from LDAP, SAML or OIDC; 7.0.23/8.0.25 fix it.",
     "tag": "크리티컬·수정 버전 미공개",
     "titleKo": "MongoDB Ops Manager 비인증 관리자 비밀번호 재설정(CVE-2026-155101, CVSS 9.8) — 수정 버전 아직 없음",
     "titleOriginal": "Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords",
-    "updatedAt": "2026-12-24T07:00:00+09:00"
+    "updatedAt": "2026-12-24T13:00:00+09:00"
   },
   {
     "actionKo": "자격증명은 저장소에서 지우는 데 그치지 말고 발급 서비스에서 폐기·교체할 것. Scylla Cloud 고객은 DB 사용자 비밀번호 변경, 미확인 사용자·역할·허용 IP 제거, 12월 16일 이후 클라우드 감사 로그 점검.",
@@ -58,6 +58,51 @@
     "titleKo": "Grafana SQL Expressions 경쟁 조건(CVE-2026-142621, CVSS 9.2) — Viewer 권한으로 코드 실행 가능",
     "titleOriginal": "Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code",
     "updatedAt": "2026-12-24T07:00:00+09:00"
+  },
+  {
+    "actionKo": "MiCollab 10.2.1.205/9.8.3.203, AWV는 10.3.0.18 이상 또는 패치 KB000128275 적용(MiVB SVI는 2.1.0.9-4). 패치 전에는 MiCollab 서비스를 신뢰망·VPN으로 제한하고 NuPoint·Client Service·AWV 비인증 요청 로그 점검.",
+    "category": "취약점",
+    "id": "2026-12-24-mitel-micollab-command-injection-cves",
+    "publishedAt": "2026-12-23",
+    "severity": "critical",
+    "sourceName": "Situ (NVD·Mitel 권고 기반)",
+    "sourceUrl": "https://situ.io/blog/high-risk-cves-2026-12-23-pm",
+    "summaryKo": "Mitel MiCollab 명령 주입 취약점 4건은 모두 비인증 원격 공격자 입력을 받는다. NuPoint Unified Messaging의 CVE-2026-158912, MiCollab Client Service의 CVE-2026-158921·158923(MiVB SVI도 영향)은 각 CVSS 10.0, Audio·Web·Video Conferencing의 CVE-2026-158924는 9.8이다. 앞의 3건은 2026년 6월 벤더 권고에 CVE 번호 없이 실렸다가 12월 23일에야 번호가 부여돼, CVE 기반 스캐너로는 그동안 탐지되지 않았다. 이 4건의 실제 악용 확인은 보고되지 않았다.",
+    "summaryOriginal": "Four Mitel MiCollab command injection flaws accept input from unauthenticated remote attackers: CVE-2026-158912 in NuPoint Unified Messaging, CVE-2026-158921 and CVE-2026-158923 in MiCollab Client Service (also affecting MiVB SVI), each scored 10.0, and CVE-2026-158924 (9.8) in Audio, Web and Video Conferencing. The first three were in a June 2026 vendor advisory without CVE numbers until December 23, so CVE-based scanners could not flag them. No confirmed in-the-wild exploitation was reported for these four.",
+    "tag": "크리티컬·비인증 명령 주입",
+    "titleKo": "Mitel MiCollab 비인증 명령 주입 4건(CVE-2026-158912·158921·158923 CVSS 10.0, CVE-2026-158924 CVSS 9.8) — CVE 번호는 12월 23일 뒤늦게 부여",
+    "titleOriginal": "Four unauthenticated command injection flaws in Mitel MiCollab, three scored 10.0",
+    "updatedAt": "2026-12-24T13:00:00+09:00"
+  },
+  {
+    "actionKo": "Verify Identity Access 11.0.4 또는 Security Verify Access 10.0.9.5로 업그레이드(6건 모두 수정). 업그레이드 전 발급된 세션·토큰 무효화, 인증 로그에서 발급 사용자와 패턴이 다른 세션 점검. 패치 전에는 관리·인증 엔드포인트를 신뢰망으로 제한.",
+    "category": "취약점",
+    "id": "2026-12-24-ibm-verify-access-six-flaws",
+    "publishedAt": "2026-12-23",
+    "severity": "critical",
+    "sourceName": "Situ (NVD·IBM 권고 기반)",
+    "sourceUrl": "https://situ.io/blog/high-risk-cves-2026-12-23-pm",
+    "summaryKo": "IBM 권고 2건에 Verify Access 어플라이언스 취약점 6건이 모였다. CVE-2026-125351(9.8)은 템플릿 엔진 비인증 원격 명령 실행, CVE-2026-17205(9.8)는 인증 우회이며, 나머지는 사용자 사칭·보안 토큰 위조·약한 암호 검증·안전하지 않은 역직렬화 코드 실행으로 9.0~9.1이다. 영향 범위는 Verify Identity Access 11.0~11.0.3.2 Interim Fix 001, Security Verify Access 10.0~10.0.9.4 Interim Fix 001이다. 실제 악용 확인은 보고되지 않았다.",
+    "summaryOriginal": "Two IBM advisories collect six flaws in the Verify Access appliance. CVE-2026-125351 (9.8) is unauthenticated remote command execution in the template engine and CVE-2026-17205 (9.8) is an authentication bypass; the rest allow user impersonation, security-token forgery, weak cryptographic validation and unsafe-deserialization code execution, scored 9.0-9.1. Affected are Verify Identity Access 11.0 through 11.0.3.2 Interim Fix 001 and Security Verify Access 10.0 through 10.0.9.4 Interim Fix 001. No confirmed exploitation was reported.",
+    "tag": "크리티컬·인증 우회",
+    "titleKo": "IBM Verify Access 취약점 6건 — 비인증 명령 실행·인증 우회(CVE-2026-125351·CVE-2026-17205, CVSS 9.8) 포함, 11.0.4/10.0.9.5 업데이트 필요",
+    "titleOriginal": "Six flaws in IBM Verify Access, including unauthenticated command execution and authentication bypass scored 9.8",
+    "updatedAt": "2026-12-24T13:00:00+09:00"
+  },
+  {
+    "actionKo": "2.6.25/3.0.3 이상으로 업그레이드한 뒤 관리 보호 설정을 켜고 재시작. 9091 포트는 클러스터 관리 호스트로만 제한하고, etcd 설정에서 인증·superUsers·로그 경로의 예상 밖 변경 점검.",
+    "category": "AI 보안",
+    "id": "2026-12-24-milvus-management-endpoint-auth",
+    "publishedAt": "2026-12-23",
+    "severity": "critical",
+    "sourceName": "Situ (NVD 기반)",
+    "sourceUrl": "https://situ.io/blog/high-risk-cves-2026-12-23-pm",
+    "summaryKo": "Milvus 2.6.16~2.6.24, 3.0.0~3.0.2의 관리 핸들러 HandleAlterConfig()에 인증이 없다. 관리 포트 9091에 닿을 수 있는 누구나 etcd 기반 영구 설정에 임의 키를 쓸 수 있어 데이터 평면 인증을 끄거나 superUsers 목록을 바꿀 수 있다. 수정 버전 2.6.25·3.0.3은 관리 보호 설정을 추가하지만 운영자가 직접 활성화하고 재시작해야 하며, 업그레이드만으로는 막히지 않는다. 실제 악용 확인은 보고되지 않았다.",
+    "summaryOriginal": "The HandleAlterConfig() management handler in Milvus 2.6.16-2.6.24 and 3.0.0-3.0.2 lacks authentication. Anyone who can reach the management port 9091 can write arbitrary keys into the etcd-backed persistent configuration, including turning off data-plane authentication or changing the superUsers list. Fixed releases 2.6.25 and 3.0.3 add a management protection setting that operators must enable and then restart; upgrading alone does not close the hole. No confirmed exploitation was reported.",
+    "tag": "크리티컬·비인증 설정 변경",
+    "titleKo": "Milvus 관리 엔드포인트 인증 없음(CVE-2026-158813, CVSS 9.8) — 9091 포트 도달 시 인증 설정까지 변경 가능, 업그레이드 후 보호 설정 활성화 필요",
+    "titleOriginal": "Milvus management endpoint lacks authentication, letting anyone who can reach port 9091 rewrite security configuration (CVE-2026-158813, CVSS 9.8)",
+    "updatedAt": "2026-12-24T13:00:00+09:00"
   },
   {
     "actionKo": "모든 도메인·서브도메인·API와 섀도 IT·레거시 환경을 목록화하고, 비운영 환경에도 운영 수준 패치·모니터링·인증 게이트를 적용할 것.",
@@ -163,5 +208,20 @@
     "titleKo": "[후속] 튀르키예 거래소 Paribu 핫월렛 약 1,360만 달러 탈취 확인 — 출금 전면 복구, 손실은 회사가 전액 부담",
     "titleOriginal": "Crypto Exchange Paribu Restores Withdrawals After $13.6M Hack",
     "updatedAt": "2026-12-24T10:00:00+09:00"
+  },
+  {
+    "actionKo": "CloudSEK 고객·연동 사용자는 공식 통지를 확인하고, 공유 자격증명·API 키 교체와 HubSpot·Salesforce 등 연동 접근 로그 점검을 검토. 탈취 주장은 미확인이므로 확정 침해로 단정하지 말 것.",
+    "category": "랜섬웨어",
+    "id": "2026-12-24-cloudsek-whitearmor-claim",
+    "publishedAt": "2026-12-23",
+    "severity": "high",
+    "sourceName": "NDTV (IANS·Ransomware.live 인용)",
+    "sourceUrl": "https://www.ndtv.com/business-news/cybersecurity-company-targeted-by-hackers-what-we-know-12505185",
+    "summaryKo": "랜섬웨어 그룹 WhiteArmor가 CloudSEK 내부 문서·비밀번호·고객 관리 기록 등 약 18GB를 탈취했다고 주장했다. 내부 서비스 143개, HubSpot·Salesforce 데이터, 교육 아카데미 기록 4,860건 접근도 주장했으나 12월 22일 등재된 이 주장은 독립적으로 확인되지 않았다. CloudSEK가 12월 17일 WhiteArmor 보고서를 낸 며칠 뒤의 일로, CEO Rahul Sasi는 보고서 삭제를 압박하는 대규모 AI 공격 캠페인이라 밝히며 물러서지 않겠다고 했고 수사기관에 정보를 공유했다고 했다.",
+    "summaryOriginal": "Ransomware group WhiteArmor claimed it stole about 18GB of CloudSEK internal data, including internal documents, passwords and customer management records, with claimed access to 143 internal services plus HubSpot and Salesforce data and 4,860 training-academy records. The claim, listed December 22, has not been independently verified. It came days after CloudSEK's December 17 report on WhiteArmor; CEO Rahul Sasi called it a massive AI-driven attack campaign to force removal of the report, said the company will not back down, and said details were shared with law enforcement.",
+    "tag": "하이·탈취 주장 미확인",
+    "titleKo": "WhiteArmor, 보안업체 CloudSEK 내부 데이터 18GB 탈취 주장 — CEO는 보고서 삭제 압박용 '대규모 AI 공격'이라 밝혀, 탈취 규모는 미확인",
+    "titleOriginal": "Hackers Steal 18GB Data From Cybersecurity Company: What We Know",
+    "updatedAt": "2026-12-24T13:00:00+09:00"
   }
 ]

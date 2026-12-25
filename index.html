@@ -164,7 +164,7 @@ async function loadDate(date, highlightId){
   markActiveDate(date);
   itemsEl.innerHTML = '<div class="empty">불러오는 중…</div>';
   try {
-    const res = await fetch('data/' + date + '.json');
+    const res = await fetch('data/' + date + '.json?t=' + Date.now(), {cache:'no-store'});
     if(!res.ok) throw new Error(res.status);
     const items = await res.json();
     if(!items.length){ itemsEl.innerHTML = '<div class="empty">이 날짜에는 기록이 없습니다.</div>'; return; }
@@ -190,7 +190,7 @@ function loadAllItems(onProgress){
     let done = 0;
     for(const date of allDates){
       try {
-        const res = await fetch('data/' + date + '.json');
+        const res = await fetch('data/' + date + '.json?t=' + Date.now(), {cache:'no-store'});
         if(res.ok){
           const items = await res.json();
           for(const item of items) out.push({date, item});
@@ -259,7 +259,7 @@ searchEl.addEventListener('input', () => {
 });
 clearEl.addEventListener('click', () => { clearSearch(true); searchEl.focus(); });
 
-fetch('data/index.json').then(r=>r.json()).then(dates=>{
+fetch('data/index.json?t=' + Date.now(), {cache:'no-store'}).then(r=>r.json()).then(dates=>{
   allDates = dates;
   renderDates(dates);
   if(dates.length) loadDate(dates[0]);

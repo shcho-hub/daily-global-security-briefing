@@ -283,5 +283,50 @@
     "sourceUrl": "https://businessupturn.com/technology/chinas-virus-centre-catches-a-worm-spreading-through-the-nemesiis-net-flaw/",
     "publishedAt": "2026-12-25",
     "updatedAt": "2026-12-25T16:00:00+09:00"
+  },
+  {
+    "id": "2026-12-25-nemesiis-sorry-ransomware-followup",
+    "category": "랜섬웨어",
+    "severity": "critical",
+    "tag": "크리티컬·후속·랜섬웨어 실제 배포",
+    "titleOriginal": "Sorry Ransomware Deployed Through Active Exploitation of NemesIIS in Microsoft ASP.NET (CVE-2026-142748)",
+    "titleKo": "[후속] NemesIIS(CVE-2026-142748, CVSS 9.8) 경유 Sorry 랜섬웨어 배포 확인 — MSBuild 메모리 실행·.sorry 확장자, Hyper-V에는 12월 업데이트가 뒤늦게 제공됨",
+    "summaryOriginal": "Nopal Cyber reported on December 25 that Sorry ransomware is being deployed against Windows servers through NemesIIS (CVE-2026-142748, CVSS 9.8), loading the encryptor in memory via MSBuild.exe, stopping SQL Server/MySQL, encrypting databases, documents and backups with the .sorry extension and leaving a README.md note. Sophos recorded the chain from December 10 and counted 27 servers at 25 organizations by December 13; Unit 42 saw it on an unpatched Exchange honeypot, and ransomware was observed on end-of-life Windows Server 2012 R2. Microsoft said on December 23 that the December updates had not been offered to Hyper-V systems and that this is now corrected.",
+    "summaryKo": "Nopal Cyber는 12월 25일 NemesIIS(CVE-2026-142748, CVSS 9.8)를 통해 Windows 서버에 Sorry 랜섬웨어가 배포되고 있다고 밝혔다. 암호화기는 MSBuild.exe로 메모리에 로드돼 SQL Server·MySQL을 중지하고 데이터베이스·문서·백업을 .sorry 확장자로 암호화하며 README.md 협박 메모를 남긴다. Sophos는 12월 10일부터 이 체인을 기록해 12월 13일까지 25개 조직 27대 서버를 확인했고, Unit 42는 미패치 Exchange 허니팟에서 전체 체인을 관측했으며, 지원 종료된 Windows Server 2012 R2에서도 랜섬웨어가 확인됐다. Microsoft는 12월 23일 Hyper-V 시스템에 12월 업데이트가 제공되지 않았던 문제가 수정됐다고 밝혔다.",
+    "actionKo": "12월 8일 .NET Framework 업데이트를 모두 설치하고 서버를 재시작한 뒤 빌드를 확인하라(IIS 재시작만으로는 부족). Hyper-V 시스템은 업데이트가 이제 제공되는지 재확인하고, 12월 10일 긴급 업데이트(CVE-2026-105519)도 적용하라. w3wp.exe가 MSBuild.exe를 실행하는지, C:\\ProgramData\\DeviceHealth_* 폴더와 .sorry·.tmpab 파일 급증, IIS 로그의 /(X( 패턴을 헌팅하라. 지원 종료 서버는 인터넷에서 격리하라.",
+    "sourceName": "Nopal Cyber",
+    "sourceUrl": "https://www.nopalcyber.com/threat-hunting-advisory/december-25th-2026",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25T19:00:00+09:00"
+  },
+  {
+    "id": "2026-12-25-japan-mynaportal-breach",
+    "category": "공급망",
+    "severity": "high",
+    "tag": "하이·정부 포털 침해·서비스 중단",
+    "titleOriginal": "My Number data from 300,000 accounts possibly leaked in cyberattack",
+    "titleKo": "일본 마이나포털 무단 접근 — 약 30만 명 개인정보·마이나버 9,000건·예금계좌 11,000건 유출 가능, 서비스는 12월 19일부터 중단·1월 복구 목표",
+    "summaryOriginal": "Japan's Digital Agency said on December 25 that personal information of about 300,000 people may have leaked in unauthorized access to Mynaportal-linked systems, mainly the electronic application system for local governments and the one-stop corporate establishment service, including data from applications interrupted before completion. Names and addresses, 9,000 My Number IDs and 11,000 deposit account numbers are believed exposed; email and phone counts are still being tallied. Access was confirmed December 19 and services have been suspended since, with restoration aimed for as early as possible in January and no confirmed misuse so far.",
+    "summaryKo": "일본 디지털청은 12월 25일 마이나포털 연계 시스템 무단 접근으로 약 30만 명의 개인정보가 유출됐을 수 있다고 밝혔다. 주로 지방정부 전자신청 시스템과 법인 설립 원스톱 서비스 데이터이며, 완료 전 중단된 신청 기록도 포함됐다. 이름·주소 외에 마이나버 9,000건과 예금계좌 번호 11,000건이 노출된 것으로 보이며 이메일·전화번호 규모는 집계 중이다. 무단 접근은 12월 19일 확인돼 서비스가 중단된 상태이고, 1월 중 가능한 한 이른 복구를 목표로 하며 현재까지 악용은 확인되지 않았다.",
+    "actionKo": "행정 포털 운영 조직은 완료 전 임시 저장된 신청 데이터까지 침해 범위에 포함해 보관 기간과 접근 통제를 점검하라. 해당 이용자는 디지털청 사칭 안내와 계좌 정보 악용을 경계하고, 공식 통지를 확인하라.",
+    "sourceName": "The Japan Times",
+    "sourceUrl": "https://www.japantimes.co.jp/news/2026/12/25/japan/society/mynumber-cyberattack-personal-info/",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25T19:00:00+09:00"
+  },
+  {
+    "id": "2026-12-25-dokploy-patch-command-injection",
+    "category": "취약점",
+    "severity": "critical",
+    "tag": "크리티컬·인증 필요·공개 페이로드",
+    "titleOriginal": "Dokploy CVE-2026-159640 patch command injection (GHSA-phrr-h3mm-9vp6)",
+    "titleKo": "Dokploy 패치 filePath 명령 인젝션(CVE-2026-159640, CVSS 9.9) — 서비스 생성 권한 사용자가 배포 시 호스트 명령 실행 가능, 0.31.1 이상 업데이트 필요",
+    "summaryOriginal": "VulnCheck published CVE-2026-159640 on December 25 for Dokploy 0.28.0 through 0.30.x (CVSS 9.9 v3.1, 9.4 v4.0): generateApplyPatchesCommand() places the saved patch filePath into a deployment shell script inside double quotes, so $() command substitution still runs, and path.join() lets ../ sequences write or delete files outside the code directory. Exploitation needs a signed-in user with service-create permission; there is no authentication bypass, no reported exploitation and no KEV listing. The fix landed in 0.31.0 in November, with a symlink guard in 0.31.1.",
+    "summaryKo": "VulnCheck는 12월 25일 Dokploy 0.28.0~0.30.x의 CVE-2026-159640(CVSS v3.1 9.9, v4.0 9.4)을 공개했다. generateApplyPatchesCommand()가 저장된 패치 filePath를 큰따옴표 안 배포 셸 스크립트에 넣어 $() 명령 치환이 그대로 실행되고, path.join()으로 ../ 경로를 써 코드 디렉터리 밖에 파일을 쓰거나 지울 수 있다. 악용에는 서비스 생성 권한이 있는 로그인 사용자가 필요하고 인증 우회는 없으며, 실제 악용 보고와 KEV 등재는 없다. 수정은 11월 0.31.0에 들어갔고 0.31.1에 심볼릭 링크 우회 방지가 추가됐다.",
+    "actionKo": "Dokploy를 0.31.1 이상으로 업데이트하라. 다중 사용자 인스턴스가 0.28.0~0.30.x라면 재배포 전에 저장된 모든 패치의 filePath에 ../나 $()가 있는지 점검하고, 서비스 생성 권한 보유자를 확인하라.",
+    "sourceName": "hol.org",
+    "sourceUrl": "https://hol.org/blog/dokploy-159640-patch-command-injection",
+    "publishedAt": "2026-12-25",
+    "updatedAt": "2026-12-25T19:00:00+09:00"
   }
 ]

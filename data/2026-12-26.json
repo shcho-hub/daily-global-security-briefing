@@ -135,19 +135,19 @@
     "updatedAt": "2026-12-26T13:00:00+09:00"
   },
   {
-    "actionKo": "authentik 서버와 별도 배포한 아웃포스트를 모두 같은 수정 버전(2026.5.9·2026.8.7 이상, 가능하면 지원 중인 릴리스 라인)으로 업데이트하라. 업데이트 전에는 nginx 연동을 그대로 두지 말고 VPN·허용 목록 뒤로 제한하라. nginx 로그에서 허용 목록에 없는 /outpost.goauthentik.io 경로, 특히 %나 ..가 포함되고 200 응답인 요청을 11월 25일 이전까지 거슬러 점검하라.",
+    "actionKo": "authentik 서버와 별도 배포한 아웃포스트를 모두 같은 수정 버전(2026.5.9·2026.8.7 이상, 가능하면 지원 중인 릴리스 라인)으로 업데이트하라. 업데이트 전에는 nginx 연동을 그대로 두지 말고 VPN·허용 목록 뒤로 제한하라. nginx 로그에서 허용 목록에 없는 /outpost.goauthentik.io 경로, 특히 %나 ..가 포함되고 200 응답인 요청을 11월 25일 이전까지 거슬러 점검하라. 연합 OIDC JWT를 받는 OAuth2 제공자가 있으면 기존 계정이 서비스 계정으로 전환된 사례가 있는지 점검하고, 업데이트 전까지 연합 소스 사용자가 사용자명·닉네임을 직접 정하지 못하게 하라.",
     "category": "취약점",
     "id": "2026-12-26-authentik-nginx-forward-auth-bypass",
     "publishedAt": "2026-12-26",
     "severity": "critical",
     "sourceName": "Kyberkit / Keygraph Labs",
     "sourceUrl": "https://kyberkit.com/en/articles/authentik-nginx-forward-auth-bypass-cve-2026-160086",
-    "summaryKo": "2026.5.9 이전 및 2026.8.0~2026.8.7 이전 authentik의 프록시 아웃포스트 nginx forward-auth 핸들러에 인증 우회 취약점이 있다(CVE-2026-160086, CNA 기준 CVSS 9.3, 12월 26일 공개). 비인증 공격자가 인코딩된 경로 이동 시퀀스를 포함한 /outpost.goauthentik.io로 시작하는 조작된 경로를 보내면 nginx가 이를 보호 대상 업스트림 자원으로 해석해, 보호된 애플리케이션에 익명 읽기·쓰기 접근이 가능해진다. 벤더는 11월 25일에 이미 CVE 번호 없이 수정을 배포했으므로, CVE만 추적하는 도구는 지금까지 이 취약점을 볼 수 없었다. 실제 악용은 알려진 바 없고 확인한 인덱스에는 KEV 등재나 공개 익스플로잇이 없다.",
-    "summaryOriginal": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass in the proxy outpost's nginx forward-auth handler (CVE-2026-160086, CVSS 9.3 from the CNA, published December 26). Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read and write access to protected applications. The vendor had already released the fix on November 25 without a CVE number, so CVE-only tracking tools could not see the flaw until now. No exploitation is known and there is no KEV listing or public exploit in the indexes checked.",
-    "tag": "크리티컬·인증 우회·CVE 뒤늦게 부여",
-    "titleKo": "authentik nginx forward-auth 인증 우회(CVE-2026-160086, CVSS 9.3) — 수정은 11월 25일에 나왔으나 CVE는 12월 26일에야 부여, 2026.5.9·2026.8.7 이상 필요",
+    "summaryKo": "2026.5.9 이전 및 2026.8.0~2026.8.7 이전 authentik의 프록시 아웃포스트 nginx forward-auth 핸들러에 인증 우회 취약점이 있다(CVE-2026-160086, CNA 기준 CVSS 9.3, 12월 26일 공개). 비인증 공격자가 인코딩된 경로 이동 시퀀스를 포함한 /outpost.goauthentik.io로 시작하는 조작된 경로를 보내면 nginx가 이를 보호 대상 업스트림 자원으로 해석해, 보호된 애플리케이션에 익명 읽기·쓰기 접근이 가능해진다. 벤더는 11월 25일에 이미 CVE 번호 없이 수정을 배포했으므로, CVE만 추적하는 도구는 지금까지 이 취약점을 볼 수 없었다. 실제 악용은 알려진 바 없고 확인한 인덱스에는 KEV 등재나 공개 익스플로잇이 없다. [16시 보완] 같은 11월 25일 릴리스는 연합 JWT 계정 탈취(CVE-2026-160087, VulnCheck CVSS 4.0 9.4·벤더 CVSS 3.1 8.7)도 수정한다. 연합 OIDC 소스의 JWT가 사용자명만으로 기존 사용자와 매칭돼, 원하는 사용자명으로 토큰을 발급받을 수 있으면 그 사용자로 행세하고 계정을 서비스 계정으로 전환할 수 있으며, 연합 OIDC JWT를 받는 OAuth2 제공자만 영향을 받는다. 전체 배포에 영향을 주는 CVE 없는 세션 탈취(GHSA-hp5v-fgcf-jhrh, CVSS 9.0)도 함께 수정됐는데, 신뢰 프록시용 헤더를 이용해 다른 활성 사용자의 세션을 탈취할 수 있는 문제다.",
+    "summaryOriginal": "authentik before 2026.5.9 and 2026.8.0 before 2026.8.7 contains an authentication bypass in the proxy outpost's nginx forward-auth handler (CVE-2026-160086, CVSS 9.3 from the CNA, published December 26). Unauthenticated attackers can send crafted paths beginning with /outpost.goauthentik.io containing encoded traversal sequences, which nginx resolves to protected upstream resources, gaining anonymous read and write access to protected applications. The vendor had already released the fix on November 25 without a CVE number, so CVE-only tracking tools could not see the flaw until now. No exploitation is known and there is no KEV listing or public exploit in the indexes checked. [16:00 update] The same November 25 releases also fix a federated JWT account takeover (CVE-2026-160087, CVSS 4.0 9.4 from VulnCheck, vendor CVSS 3.1 8.7): a JWT from a federated OIDC source was matched to an existing user by username alone, so anyone who can get such a source to issue a token with a chosen username can act as that user and convert the account into a service account; only OAuth2 providers accepting federated OIDC JWTs are affected. The releases also fix a no-CVE session takeover flaw (GHSA-hp5v-fgcf-jhrh, CVSS 9.0) affecting all deployments, where trusted-proxy headers could let an attacker take over other active users' sessions.",
+    "tag": "크리티컬·인증 우회 연쇄·CVE 뒤늦게 부여",
+    "titleKo": "authentik 인증 우회 연쇄(CVE-2026-160086 CVSS 9.3·CVE-2026-160087 CVSS 9.4) — 수정은 11월 25일에 나왔으나 CVE는 12월 26일에야 부여, 세션 탈취(CVSS 9.0, CVE 없음)도 같은 릴리스에서 수정",
     "titleOriginal": "authentik before 2026.5.9 and 2026.8.7 Authentication Bypass via Nginx Forward-Auth Path Normalization",
-    "updatedAt": "2026-12-26T13:00:00+09:00"
+    "updatedAt": "2026-12-26T16:00:00+09:00"
   },
   {
     "actionKo": "자체 호스팅 OpenSign을 3.3.1 이상으로 업데이트하고, 업데이트 전까지 Parse REST API 접근을 신뢰할 수 있는 네트워크로 제한하라. 비정상 로그인·세션 발급 로그를 점검하고 의심 세션은 무효화하라.",
@@ -193,5 +193,65 @@
     "titleKo": "[후속] 호주 Supré, QuickFetch 카드 스키머로 온라인 고객 32,462명 카드 정보 캡처 가능 — 제3자 SkyGlue 분석 스크립트 경유, 11월 10일~12월 24일",
     "titleOriginal": "Supré discloses card-skimming attack exposing details of 32,462 online shoppers",
     "updatedAt": "2026-12-26T13:00:00+09:00"
+  },
+  {
+    "actionKo": "화상회의 초대는 별도 채널로 확인하고, 통화 중 오디오 문제를 이유로 소프트웨어 설치·명령 실행을 요구받으면 중단하라. 메신저 계정 MFA를 켜고, 오픈소스 메인테이너·암호화폐 업무자는 패키지 게시 권한 계정을 별도로 보호하라. 감염이 의심되면 깨끗한 기기에서 새 시드 문구로 지갑을 만들어 자금을 옮기고 비밀번호를 교체하라.",
+    "category": "AI 보안",
+    "id": "2026-12-26-facestealer-ai-crypto-theft-wsj",
+    "publishedAt": "2026-12-26",
+    "severity": "high",
+    "sourceName": "HOL (Wall Street Journal 조사 정리)",
+    "sourceUrl": "https://hol.org/blog/facestealer-north-korea-ai-binance",
+    "summaryKo": "12월 26일 공개된 월스트리트저널 조사를 HOL이 정리한 바에 따르면, FaceStealer 서버 로그와 웹 방문 기록 3만 건 이상에서 북한 운영자들이 Google Gemini·Anthropic Claude·OpenAI ChatGPT·xAI Grok을 악성코드 작성, 탈취 파일 선별, 암호화폐 지갑 탐색, 사칭 대상 심리 프로파일 작성에 쓴 정황이 확인됐다. FBI 기준 전체 작전은 18개월간 피해자 1,400명 이상, 암호화폐 탈취 4억 달러 이상이며, 이는 AI 사용분만이 아닌 작전 전체 수치다. 가짜 화상통화 수법은 피해자의 웹캠 녹화 영상을 연락처에 재생하고 오디오 문제를 연출해 악성 소프트웨어 설치를 유도하며 비밀번호·지갑·파일을 훔친다. 조사된 서버는 FBI의 11월 차단 발표 뒤에도 12월 12일까지 피해자를 받았고 마지막 주에만 50명 이상이 추가됐으며, Anthropic과 OpenAI는 올해 초 관련 계정을 차단했다고 밝혔다. FaceStealer나 별도의 Binance 직원 최소 5명 컴퓨터 침해가 10월 Binance 탈취와 연결됐다는 증거는 없다고 했다.",
+    "summaryOriginal": "A Wall Street Journal investigation published December 26, summarized by HOL, examined FaceStealer server logs and over 30,000 web browsing entries and found the North Korean operators used Google Gemini, Anthropic Claude, OpenAI ChatGPT and xAI Grok to write malware, sift stolen files, locate crypto wallets and build psychological profiles for impersonation. The FBI puts the whole 18-month scheme at more than 1,400 victims and over $400 million in stolen cryptocurrency, figures for the operation as a whole, not AI use alone. The fake-video-call chain replays a victim's recorded webcam video to contacts, stages an audio problem and gets targets to install malware that steals passwords, wallets and files. Servers examined kept taking victims until December 12, with over 50 new victims in the final week, despite the FBI's November disruption announcement; Anthropic and OpenAI said they had banned linked accounts earlier in 2026. The report found no evidence linking FaceStealer, or a separate compromise of at least five Binance employees' computers, to the October Binance theft.",
+    "tag": "하이·실제 탈취·상용 AI 악용",
+    "titleKo": "북한 FaceStealer, Gemini·Claude·ChatGPT·Grok으로 악성코드 작성·피해자 선별 — FBI 기준 18개월간 1,400명 이상·암호화폐 4억 달러 이상 탈취, 서버는 FBI 차단 발표 뒤에도 12월 12일까지 운영",
+    "titleOriginal": "FaceStealer Servers Ran After FBI Takedown Using US AI Tools",
+    "updatedAt": "2026-12-26T16:00:00+09:00"
+  },
+  {
+    "actionKo": "브랜치별 수정 빌드 이상으로 업데이트하고, 롤링 스트림은 두 웹 트랜스포트 결함을 모두 닫는 10.26.12.15409 이상을 사용하라. 즉시 업데이트할 수 없으면 모든 브로커 노드에서 웹 트랜스포트 서비스를 끄라(인증 요구만으로는 막을 수 없음). 기본 포트 8008·1443으로의 연결 급증 뒤 재시작이 있었는지 이벤트 로그를 점검하라.",
+    "category": "취약점",
+    "id": "2026-12-26-solace-event-broker-web-transport-overflow",
+    "publishedAt": "2026-12-26",
+    "severity": "critical",
+    "sourceName": "OrcaRouter",
+    "sourceUrl": "https://www.orcarouter.ai/blog/cve-2026-146900-pubsub",
+    "summaryKo": "10.8.1.638·10.25.0.435·10.26.0.9280·10.26.11.15216 이전 Solace Event Broker(소프트웨어 브로커·어플라이언스·Solace Cloud)의 웹 트랜스포트(HTTP/WebSocket) 메시지 파서에 길이 계산 정수 오류가 있어 힙 버퍼 오버플로가 발생한다. MITRE는 12월 26일 CVE 기록을 공개하며 CVSS 4.0 9.9로 매겼고, Solace 권고가 확인한 영향은 브로커 재시작을 통한 서비스 거부이며 기록에는 '그 밖의 영향 가능성'이 덧붙어 있다. 실제 악용은 확인되지 않았고 공개 PoC도 찾지 못했다. 수정 빌드는 CVE 기록보다 32일 앞선 11월 24일에 배포됐다. 별도의 웹 트랜스포트 'Parser State' 결함(SOL-158648)은 해당 빌드로 수정되지 않으며, 12월 9일 롤링 빌드 10.26.12.15409에서 수정됐고 12월 18일 예정이던 LTS 빌드는 12월 26일 확인한 페이지에 없었다.",
+    "summaryOriginal": "Solace Event Broker (software broker, appliance and Solace Cloud) before 10.8.1.638, 10.25.0.435, 10.26.0.9280 and 10.26.11.15216 has an integer length-calculation error in the web transport (HTTP/WebSocket) message parser that overflows a heap buffer. MITRE published the CVE record on December 26 scoring it CVSS 4.0 9.9, while Solace's advisory states the confirmed impact as a denial of service via broker restart, with the record adding 'possibly other impact'; exploitation is not confirmed and no public proof of concept was found. The fixed builds shipped November 24, 32 days before the CVE record. A separate web transport 'Parser State' flaw (SOL-158648) is not fixed by those builds; it was fixed in rolling build 10.26.12.15409 on December 9, and the LTS builds scheduled for December 18 were not listed on the page read December 26.",
+    "tag": "크리티컬·비인증·CVE 뒤늦게 공개",
+    "titleKo": "Solace Event Broker 웹 트랜스포트 힙 오버플로(CVE-2026-146900, CVSS 4.0 9.9) — 비인증 원격 트리거 가능, 수정 빌드는 11월 24일에 나왔으나 CVE는 12월 26일 공개",
+    "titleOriginal": "CVE-2026-146900 Solace Event Broker: web transport flaw",
+    "updatedAt": "2026-12-26T16:00:00+09:00"
+  },
+  {
+    "actionKo": "Streamhub를 4.4.9 이상으로 업데이트하라(4.0.0만으로는 명령 인젝션이 남음). 업데이트 전까지 관리·WebSocket 인터페이스의 외부 접근을 제한하고, 구형 4.0.0 미만 장비가 인터넷에 노출돼 있는지 먼저 확인하라.",
+    "category": "취약점",
+    "id": "2026-12-26-haivision-streamhub-jwt-command-injection",
+    "publishedAt": "2026-12-26",
+    "severity": "critical",
+    "sourceName": "pwn.watch (CVE.org·NVD 기록 정리)",
+    "sourceUrl": "https://pwn.watch/i/haivision-streamhub-jwt-bypass-cmd-injection-cve-2026-150062-150061",
+    "summaryKo": "12월 25~26일 CVE.org와 NVD가 Haivision(Aviwest) Streamhub 방송 수신·디코더 장비의 크리티컬 취약점 2건을 공개했다. CVE-2026-150062(CVSS 3.1 9.8)는 4.0.0 이전 버전에서 JWT 서명에 쓰이는 하드코딩 값을 이용해 비인증 원격 공격자가 WebSocket 자원의 관리자 토큰을 위조할 수 있는 문제다. CVE-2026-150061(CVSS 3.1 9.1)은 4.4.9 이전 버전에서 Samba/FTP 비밀번호 변경 입력이 정제되지 않아, 인증된 고권한 사용자가 관리자 권한으로 임의 Linux 명령을 실행할 수 있는 문제다. 4.4.9가 둘 다 수정하고 4.0.0은 JWT 결함만 수정하며, 실제 악용 보고는 없다.",
+    "summaryOriginal": "On December 25-26, CVE.org and NVD published two critical flaws in Haivision (Aviwest) Streamhub broadcast receiver/decoder appliances. CVE-2026-150062 (CVSS 3.1 9.8) affects versions before 4.0.0: a hardcoded value used to sign JWTs lets unauthenticated remote attackers forge administrative tokens for WebSocket resources. CVE-2026-150061 (CVSS 3.1 9.1) affects versions before 4.4.9: unsanitized input when updating the Samba/FTP password lets an authenticated high-privilege user execute arbitrary Linux commands with administrator privileges. Version 4.4.9 fixes both, while 4.0.0 fixes only the JWT flaw; no active exploitation is reported.",
+    "tag": "크리티컬·하드코딩 JWT·명령 인젝션",
+    "titleKo": "Haivision Streamhub 하드코딩 값으로 관리자 JWT 위조(CVE-2026-150062, CVSS 9.8)·Samba/FTP 비밀번호 명령 인젝션(CVE-2026-150061, CVSS 9.1) — 4.4.9 업데이트 필요",
+    "titleOriginal": "CVE-2026-150062: Haivision (Aviwest) Streamhub",
+    "updatedAt": "2026-12-26T16:00:00+09:00"
+  },
+  {
+    "actionKo": "HelloFresh 영향 고객은 브랜드를 사칭한 피싱·환불 안내를 조심하고, 같은 비밀번호를 다른 곳에 썼다면 교체하라. 유사 사업자는 AI 수법이라는 주장만으로 원인을 단정하지 말고, 인터넷 노출 서비스·API의 비정상 조회 패턴과 연휴 기간 탐지·대응 체계를 점검하라.",
+    "category": "AI 보안",
+    "id": "2026-12-26-hellofresh-foodstuffs-nz-ai-attacks",
+    "publishedAt": "2026-12-26",
+    "severity": "high",
+    "sourceName": "Indian Weekender (1News 인용)",
+    "sourceUrl": "https://www.indianweekender.co.nz/news/hellofresh-confirms-cyber-attack-as-supermarket-websites-remain-offline-after-christmas-breaches?hs_amp=true",
+    "summaryKo": "HelloFresh는 12월 26일 무단 행위자가 'AI 기반 수법'으로 브랜드 전반의 일부 고객정보에 접근했다고 확인하면서, 전체 결제정보와 비밀번호는 노출되지 않았다고 밝혔다. 영향 고객에게는 직접 통지했고 서비스 중단도 없었으나, 규모와 구체적인 AI 수법은 보도에서 공개되지 않았다. 별도로 뉴질랜드 슈퍼마켓 운영사 Foodstuffs(Pak'nSave·New World·Four Square)는 크리스마스이브의 의심 활동 이후 고객 웹사이트를 계속 오프라인으로 두고 있으며, 고객 데이터 침해·손실은 없었다고 했고 복구 시점은 미정이다. 매장은 정상 영업하지만 크리스마스이브 이전 일부 주문은 이행할 수 없었다.",
+    "summaryOriginal": "HelloFresh confirmed on December 26 that unauthorised actors used 'AI-powered methods' to access some customer information across its brands, while stating full payment information and passwords were not exposed; affected customers were notified, services were not disrupted, and the scale and exact AI method were not disclosed in the report. Separately, New Zealand supermarket operator Foodstuffs (Pak'nSave, New World, Four Square) kept customer websites offline after suspicious activity on Christmas Eve, said no breach or loss of customer data had occurred, and had no confirmed restoration time, though stores operate normally and some pre-Christmas Eve orders could not be fulfilled.",
+    "tag": "하이·AI 수법 주장·고객정보 노출",
+    "titleKo": "뉴질랜드 HelloFresh, AI 기반 수법으로 브랜드 전반 고객정보 접근 확인 — 결제정보·비밀번호는 제외, Foodstuffs 슈퍼마켓 웹사이트는 크리스마스이브부터 오프라인",
+    "titleOriginal": "HelloFresh confirms cyber-attack as supermarket websites remain offline after Christmas breaches",
+    "updatedAt": "2026-12-26T16:00:00+09:00"
   }
 ]

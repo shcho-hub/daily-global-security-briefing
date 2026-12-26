@@ -73,5 +73,50 @@
     "titleKo": "인도네시아 대학 방화벽을 거점으로 WordPress 파일 업로드 플러그인 대규모 스캔 — 35만 개 이상 사이트 조회, 6곳 웹셸 설치, AI 보조 정황",
     "titleOriginal": "Attacker Abuses University’s Firewall in WordPress Campaign That Scanned Over 351,000 Sites",
     "updatedAt": "2026-12-26T07:00:00+09:00"
+  },
+  {
+    "actionKo": "@convex-dev/auth v1 사용 앱은 락파일 기준 버전을 확인해 0.0.100 이상(가능하면 0.0.101)으로 올리고 재배포하라. 전화번호·이메일 OTP·비밀번호 로그인을 쓰는 앱은 인증 로그에서 비정상 로그인·코드 시도 급증과 임의 전화번호 인증 표시 여부를 점검하라.",
+    "category": "취약점",
+    "id": "2026-12-26-convex-auth-account-takeover-trio",
+    "publishedAt": "2026-12-25",
+    "severity": "critical",
+    "sourceName": "Rescana",
+    "sourceUrl": "https://www.rescana.com/post/convex-auth-account-takeover-phone-sign-in-verification-code-brute-force-upgrade-now",
+    "summaryKo": "12월 24일 공개된 CVE 기록 3건은 모두 Convex Auth(@convex-dev/auth)에서 비인증 공격자가 다른 사용자로 로그인할 수 있는 취약점이다. CVE-2026-159417(CVSS v4.0 9.3)은 0.0.99 이전 전화번호 로그인 인증 결함이고, CVE-2026-159420·CVE-2026-159421(각 9.1)은 인증 코드 무차별 대입이 가능한 로그인 속도 제한 우회로 각각 0.0.100·0.0.98에서 수정됐다. 동반 권고(GHSA-jrf4-9rqv-jq54)에 따르면 0.0.98·0.0.99의 수정은 불완전하므로 v1 앱은 모두 0.0.100 이상(현재 0.0.101)으로 올려야 하며 v2는 영향이 없다. Convex는 CVE 2건은 실제 악용을 인지하지 못했다고 밝혔고 CVE-2026-159417 권고에는 악용 언급이 없으며, 셋 다 CISA KEV에는 없다.",
+    "summaryOriginal": "CVE records published on December 24 cover three Convex Auth (@convex-dev/auth) flaws that each let an unauthenticated attacker sign in as another user: CVE-2026-159417 (CVSS v4.0 9.3), an improper-authentication flaw in phone sign-in before 0.0.99; and CVE-2026-159420 and CVE-2026-159421 (each 9.1), sign-in rate-limit bypasses allowing verification codes to be brute-forced, fixed in 0.0.100 and 0.0.98. A companion advisory (GHSA-jrf4-9rqv-jq54) says the 0.0.98/0.0.99 fix is incomplete, so every v1 app should move to 0.0.100 or later (0.0.101 current); v2 is not affected. Convex says it is not aware of exploitation for two of the CVEs, its advisory for CVE-2026-159417 has no exploitation statement, and none are in CISA KEV.",
+    "tag": "크리티컬·계정 탈취",
+    "titleKo": "Convex Auth 비인증 계정 탈취 취약점 3건(CVE-2026-159417 CVSS 9.3, CVE-2026-159420·159421 각 9.1) — 0.0.98·0.0.99도 불완전 수정 영향, v1은 0.0.100 이상 필요",
+    "titleOriginal": "Convex Auth Account Takeover Flaws Let Attackers Sign In as Other Users: Upgrade to 0.0.100 Now",
+    "updatedAt": "2026-12-26T10:00:00+09:00"
+  },
+  {
+    "actionKo": "CSX 협력사·계약사는 CSX를 사칭한 송장 사기·피싱에 대비해 결제 정보 변경 요청을 기존 연락처로 검증하라. 운송·물류 조직은 SSO·VPN 로그에서 새 MFA 등록·낯선 위치 로그인·세션 재사용을 점검하고 HR·급여 플랫폼의 대량 내보내기를 제한·경보하라. CSX의 SEC 8-K 공시 여부를 주시하라.",
+    "category": "랜섬웨어",
+    "id": "2026-12-26-csx-whitearmor-claim",
+    "publishedAt": "2026-12-25",
+    "severity": "high",
+    "sourceName": "Wasteland",
+    "sourceUrl": "https://wasteland.me/intel/csx-whitearmor-ransomware",
+    "summaryKo": "12월 25일 갈취 그룹 WhiteArmor가 북미 대형 화물 철도사 CSX Corporation을 유출 사이트에 올리고 비트코인·모네로 200만 달러를 요구하며, 직원 30,307명을 포함해 직원·방문객·협력사·차량·급여 기록 180,154행(사회보장번호·은행 계좌번호 등 포함 주장)을 보유했다고 주장했다. 주장은 미확인이다. CSX는 입장을 내지 않았고 SEC 공시에도 사이버 사고 공시가 없다. 이 그룹은 운송·물류 기업을 반복 표적 삼았으며 과거 주장 중 일부는 사실로 확인됐고 일부는 반박되거나 미확인으로 남았다.",
+    "summaryOriginal": "On December 25 the WhiteArmor extortion group added CSX Corporation, a major North American freight railroad, to its leak site, demanding $2 million in Bitcoin or Monero and claiming 180,154 rows of employee, visitor, vendor, fleet and payroll records, including data on 30,307 named employees and fields such as Social Security numbers and bank account numbers. The claim is unconfirmed: CSX has not commented and its SEC filings contain no cybersecurity incident disclosure. The group has repeatedly targeted transport and logistics firms; some past claims held up and others were disputed or unconfirmed.",
+    "tag": "하이·미확인 주장",
+    "titleKo": "WhiteArmor, 미국 철도사 CSX 직원·협력사 기록 180,154행 탈취 주장하며 200만 달러 요구 — CSX 무대응·SEC 공시 없어 진위 미확인",
+    "titleOriginal": "CSX Corporation: WhiteArmor Extortion Group Claims Railroad Data Theft",
+    "updatedAt": "2026-12-26T10:00:00+09:00"
+  },
+  {
+    "actionKo": "영향 고객은 Fidelity를 사칭한 이메일·전화·메시지(비밀번호·보안코드·긴급 송금 요청)에 주의하고 공식 웹사이트 연락처로 진위를 확인하라. 조직은 고객 메일 발송 플랫폼에 보관되는 개인정보 항목을 최소화하고 발송 플랫폼 접근 권한·로그를 점검하라.",
+    "category": "데이터 유출",
+    "id": "2026-12-26-fidelity-international-email-platform-breach",
+    "publishedAt": "2026-12-23",
+    "severity": "high",
+    "sourceName": "BreachNews",
+    "sourceUrl": "https://breachnews.com/breaches/fidelity-international-confirms-data-breach-uk-personal-investing-customers/",
+    "summaryKo": "Fidelity International은 비인가 제3자가 투자 시스템과 분리된 고객 이메일 발송 플랫폼을 통해 영국 Personal Investing 고객 일부의 이름·이메일·생년월일·우편번호를 취득했다고 확인했으며, 접근은 즉시 제거됐고 고객 자금·투자는 안전하다고 밝혔다. 12월 23일 공지를 올리고 영향 고객에게 연락 중이나 영향 인원, 플랫폼 이름, 침입 경위는 공개하지 않았고 내부 도구인지 외부 업체 플랫폼인지도 불명확하다. 이번 달 Hargreaves Lansdown·AJ Bell에 이어 세 번째로 침해를 공시한 영국 대형 투자 플랫폼이다.",
+    "summaryOriginal": "Fidelity International confirmed an unauthorised third party obtained names, email addresses, dates of birth and postcodes of some UK Personal Investing customers through a platform used to email customers, separate from its investment systems, and said access was removed immediately and client money and investments remain safe. It posted a notice on December 23 and is contacting affected customers, but has not said how many were affected, named the platform, or explained how the intruder got in; it is unclear whether the platform was internal or vendor-run. It is the third major UK investment platform to disclose a breach this month, after Hargreaves Lansdown and AJ Bell.",
+    "tag": "하이·개인정보 유출",
+    "titleKo": "Fidelity International, 영국 Personal Investing 고객 이름·이메일·생년월일·우편번호 유출 확인 — 고객 이메일 플랫폼 침해, 영향 인원은 미공개",
+    "titleOriginal": "Fidelity International Confirms UK Customer Data Breach",
+    "updatedAt": "2026-12-26T10:00:00+09:00"
   }
 ]
